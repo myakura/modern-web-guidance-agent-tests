@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ | サンプルニュース</title>
+  <meta name="description" content="国立国会図書館は、所蔵資料のデジタル化対象を広げるとともに、全文検索サービスの提供範囲を拡大する方針を明らかにした。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: light-dark(#1a1a1a, #e8e8e8);
+      --muted: light-dark(#5c5c5c, #a8a8a8);
+      --bg: light-dark(#fff, #161616);
+      --line: light-dark(#ddd, #3a3a3a);
+      --accent: light-dark(#b3261e, #ff8a80);
+      font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--bg);
+      /* 和欧間のスペースと約物の詰め(対応ブラウザのみ) */
+      text-autospace: normal;
+      text-spacing-trim: normal;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      line-break: strict; /* 小書きの仮名や長音記号を行頭に置かない */
+    }
+
+    .site-header,
+    .site-footer {
+      border-block: 1px solid var(--line);
+      padding: 0.75rem 1rem;
+    }
+    .site-header { border-block-start: 0; }
+    .site-footer { border-block-end: 0; margin-block-start: 4rem; color: var(--muted); font-size: 0.875rem; }
+    .site-name { margin: 0; font-weight: 700; font-size: 1.125rem; }
+
+    main {
+      max-inline-size: 42rem;
+      margin-inline: auto;
+      padding: 2rem 1rem;
+    }
+
+    .category {
+      display: inline-block;
+      margin: 0 0 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    /* ---- 見出しの折り返し ---- */
+    .headline {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+      line-height: 1.4;
+      font-feature-settings: "palt"; /* 見出しはプロポーショナル詰め */
+      letter-spacing: 0.02em;
+
+      /* 文節(<wbr>で指定)の途中では改行しない */
+      word-break: keep-all;
+      /* ただし1文節が行幅より長い場合ははみ出さずに折り返す */
+      overflow-wrap: anywhere;
+      /* 各行の長さをそろえ、最終行に数文字だけ残るのを防ぐ */
+      text-wrap: balance;
+    }
+
+    /* Chromium系は文節を自動判定できるので、<wbr>がない見出しにも効く */
+    @supports (word-break: auto-phrase) {
+      .headline { word-break: auto-phrase; }
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin: 0 0 2rem;
+      padding-block-end: 1rem;
+      border-block-end: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .lead {
+      font-weight: 700;
+    }
+
+    article p {
+      margin-block: 0 1.25em;
+      text-wrap: pretty; /* 本文の最終行が1〜2文字だけになるのを避ける */
+    }
+
+    article h2 {
+      margin-block: 2.5rem 1rem;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    @supports (word-break: auto-phrase) {
+      article h2 { word-break: auto-phrase; }
+    }
+
+    figure {
+      margin: 2rem 0;
+    }
+    .figure-placeholder {
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      background: light-dark(#eee, #262626);
+      color: var(--muted);
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-block-start: 0.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-name">サンプルニュース</p>
+  </header>
+
+  <main>
+    <article>
+      <header>
+        <p class="category">文化・教育</p>
+        <!-- <wbr>で文節の区切りを示し、その位置でのみ改行させる -->
+        <h1 class="headline">国立国会図書館が<wbr>所蔵資料の<wbr>デジタルアーカイブ化と<wbr>全文検索サービスの<wbr>提供範囲を<wbr>拡大へ</h1>
+        <div class="meta">
+          <time datetime="2026-11-27T10:00+09:00">2026年11月27日 10:00</time>
+          <span>文化部 記者</span>
+        </div>
+      </header>
+
+      <p class="lead">国立国会図書館は27日、所蔵資料のデジタル化対象を広げるとともに、デジタル化した資料の本文を対象とする全文検索サービスの提供範囲を拡大する方針を明らかにした。研究者だけでなく一般の利用者も、より多くの資料を自宅から調べられるようになる。</p>
+
+      <p>同館によると、これまでデジタル化の対象は明治期から昭和前期の図書や雑誌が中心だったが、今後は戦後に刊行された資料や地方出版物、手書きの文書類にも順次広げる。あわせて、文字認識(OCR)の精度向上により、デジタル化済み資料の本文をキーワードで検索できる範囲を大幅に拡大する。</p>
+
+      <figure>
+        <div class="figure-placeholder" role="img" aria-label="閲覧室の写真(ダミー)">写真</div>
+        <figcaption>デジタル化作業が進む資料室(イメージ)</figcaption>
+      </figure>
+
+      <h2>著作権に<wbr>配慮しつつ<wbr>段階的に<wbr>公開範囲を<wbr>拡大</h2>
+
+      <p>公開にあたっては、著作権の保護期間や権利者の意向に配慮し、インターネットで閲覧できる資料、図書館内でのみ閲覧できる資料などに区分したうえで、段階的に提供を進める。全文検索の結果として本文の一部を表示する機能についても、権利処理の状況に応じて対象を広げる考えだ。</p>
+
+      <p>同館の担当者は「埋もれていた資料が検索で見つかるようになれば、調査や研究の可能性は大きく広がる。利用者の声を聞きながら改善を続けたい」と話している。</p>
+
+      <h2>地域の<wbr>図書館との<wbr>連携も<wbr>強化</h2>
+
+      <p>今回の拡大に合わせ、地域の公共図書館や大学図書館が所蔵する郷土資料のデジタル化支援にも取り組む。各館が作成したデジタルデータを横断的に検索できる仕組みを整え、全国どこからでも同じ窓口で資料を探せる環境を目指す。</p>
+
+      <p class="note"><small>※この記事は表示確認用のサンプルであり、内容は架空のものです。</small></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 サンプルニュース</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ | サンプルニュース</title>
+  <meta name="description" content="国立国会図書館が、所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大する方針を明らかにした。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafaf8;
+      --fg: #1c1c1e;
+      --muted: #666a70;
+      --accent: #b3261e;
+      --rule: #d9d9d4;
+      --card: #f0f0ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17181a;
+        --fg: #e8e8e6;
+        --muted: #9a9ea5;
+        --accent: #ff8a80;
+        --rule: #35373b;
+        --card: #222427;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+      /* 日本語の文節単位で改行（未対応ブラウザでは通常の折り返し） */
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
+
+    .site-header {
+      border-block-end: 1px solid var(--rule);
+      padding: 0.75rem 1rem;
+    }
+    .site-header .inner,
+    main {
+      max-inline-size: 44rem;
+      margin-inline: auto;
+    }
+    .site-name {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: 0.04em;
+    }
+
+    main { padding: 2rem 1rem 4rem; }
+
+    .category {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-block-end: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 1rem + 2.5vw, 2.25rem);
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      /* 行の長さを均等にして、最終行に短い語だけが残るのを防ぐ */
+      text-wrap: balance;
+      /* 句読点・小書き文字などの行頭禁則を厳しめに */
+      line-break: strict;
+    }
+    /* 文節単位で折り返すためのフォールバック（auto-phrase 非対応ブラウザ向け） */
+    h1 .ph { display: inline-block; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      padding-block-end: 1rem;
+      border-block-end: 1px solid var(--rule);
+      margin-block-end: 1.5rem;
+    }
+
+    figure { margin: 0 0 1.5rem; }
+    .photo {
+      aspect-ratio: 16 / 9;
+      inline-size: 100%;
+      border-radius: 0.5rem;
+      background: linear-gradient(135deg, #5b6b7b, #2f3b47);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.875rem;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-block-start: 0.5rem;
+      text-wrap: pretty;
+    }
+
+    article p {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+    article h2 {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      margin: 2.5rem 0 0.75rem;
+      padding-inline-start: 0.75rem;
+      border-inline-start: 4px solid var(--accent);
+      text-wrap: balance;
+    }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 0.5rem 1rem;
+      border-inline-start: 3px solid var(--rule);
+      color: var(--muted);
+    }
+    blockquote p { margin: 0; }
+
+    .related {
+      margin-block-start: 3rem;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border-radius: 0.5rem;
+    }
+    .related h2 {
+      margin: 0 0 0.5rem;
+      padding: 0;
+      border: 0;
+      font-size: 1rem;
+    }
+    .related ul { margin: 0; padding-inline-start: 1.25rem; }
+    .related li { margin-block: 0.25rem; text-wrap: pretty; }
+    .related a { color: inherit; }
+    .related a:hover { color: var(--accent); }
+
+    footer {
+      border-block-start: 1px solid var(--rule);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner"><span class="site-name">サンプルニュース</span></div>
+  </header>
+
+  <main>
+    <article>
+      <header>
+        <span class="category">文化・社会</span>
+        <h1><span class="ph">国立国会図書館が</span><span class="ph">所蔵資料の</span><span class="ph">デジタルアーカイブ化と</span><span class="ph">全文検索サービスの</span><span class="ph">提供範囲を</span><span class="ph">拡大へ</span></h1>
+        <div class="meta">
+          <span>公開：<time datetime="2026-11-27T09:00+09:00">2026年11月27日 9:00</time></span>
+          <span>更新：<time datetime="2026-11-27T11:30+09:00">2026年11月27日 11:30</time></span>
+          <span>文：サンプルニュース編集部</span>
+        </div>
+      </header>
+
+      <figure>
+        <div class="photo" role="img" aria-label="書架が並ぶ図書館の閲覧室（イメージ）">イメージ画像</div>
+        <figcaption>所蔵資料のデジタル化作業のイメージ（画像はダミーです）</figcaption>
+      </figure>
+
+      <p>国立国会図書館は、所蔵する図書や雑誌、古典籍などの資料について、デジタルアーカイブ化の対象を大幅に広げるとともに、資料の本文から探せる全文検索サービスの提供範囲を拡大する方針を明らかにした。研究者だけでなく、一般の利用者が自宅から手軽に資料へアクセスできる環境を整える狙いがある。</p>
+
+      <p>これまでデジタル化が進んでいなかった戦後の出版物や地方で発行された資料についても、順次スキャンと文字起こしを進める。文字認識技術の精度向上により、旧字体や手書き文字を含む資料も検索の対象に加わる見通しだ。</p>
+
+      <h2>全文検索の対象を段階的に拡大</h2>
+
+      <p>全文検索サービスは、書名や著者名だけでなく本文中の語句から資料を探せるのが特長。今回の拡大により、検索できる資料の点数は数倍に増える見込みで、複数の資料を横断して調べたい利用者の負担が軽くなると期待されている。</p>
+
+      <blockquote>
+        <p>「必要な資料に誰もがたどり着ける仕組みを整えることが、知の基盤としての図書館の役割だと考えている」（担当者）</p>
+      </blockquote>
+
+      <h2>著作権や利用条件にも配慮</h2>
+
+      <p>公開範囲は著作権の保護期間や権利者の意向を踏まえて決める。インターネット上で自由に閲覧できる資料と、館内や登録利用者に限って提供する資料を分け、利用条件は資料ごとに分かりやすく表示するという。</p>
+
+      <p>新たな提供範囲は、準備が整った資料から順に開始する予定で、詳細は公式サイトで案内される。</p>
+
+      <aside class="related">
+        <h2>関連記事</h2>
+        <ul>
+          <li><a href="#">古典籍のデジタル化、画像の二次利用ルールを見直しへ</a></li>
+          <li><a href="#">図書館の電子資料、全国の公共図書館との連携が拡大</a></li>
+          <li><a href="#">文字認識技術の進化で、手書き資料の検索精度が向上</a></li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <small>本ページはデザイン確認用のサンプルです。記載内容は架空のものを含みます。</small>
+  </footer>
+</body>
+</html>

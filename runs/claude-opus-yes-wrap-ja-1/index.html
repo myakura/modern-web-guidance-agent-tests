@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ | サンプルニュース</title>
+  <meta name="description" content="国立国会図書館は、所蔵資料のデジタルアーカイブ化を進めるとともに、全文検索サービスの提供範囲を拡大する方針を明らかにした。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: light-dark(#1f2328, #e6e6e6);
+      --muted: light-dark(#5f6670, #a4abb5);
+      --bg: light-dark(#ffffff, #16181c);
+      --surface: light-dark(#f4f5f7, #22252b);
+      --accent: light-dark(#b3261e, #ff8a80);
+      --rule: light-dark(#d9dce1, #3a3e46);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      text-align: start;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      border-block-end: 1px solid var(--rule);
+    }
+    .site-header__inner {
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+    .site-logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.875rem;
+    }
+    .site-nav a { text-decoration: none; color: var(--muted); }
+    .site-nav a:hover { color: var(--text); text-decoration: underline; }
+    .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+    main {
+      max-inline-size: 44rem;
+      margin-inline: auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .breadcrumb ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    .breadcrumb li + li::before { content: "›"; margin-inline-end: 0.25rem; }
+
+    .article-category {
+      display: inline-block;
+      margin: 0 0 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== 見出しの折り返し =====
+       1. text-wrap: balance で各行の長さを均等にする
+       2. 文節の区切りに <wbr> を入れ、word-break: keep-all で
+          それ以外の位置では改行しない（全ブラウザで有効）
+       3. 対応ブラウザでは auto-phrase で自動的に文節単位の改行も行う
+       4. 画面が極端に狭いときは overflow-wrap: anywhere ではみ出しを防ぐ */
+    .article-title {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+      word-break: keep-all;
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .article-lead {
+      margin: 0 0 1.5rem;
+      font-size: 1.0625rem;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding-block: 0.75rem;
+      margin-block-end: 2rem;
+      border-block: 1px solid var(--rule);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .article-figure {
+      margin: 0 0 2rem;
+    }
+    .article-figure__placeholder {
+      aspect-ratio: 16 / 9;
+      border-radius: 0.5rem;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 12px, color-mix(in srgb, var(--rule) 60%, transparent) 12px 13px),
+        var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .article-figure figcaption {
+      margin-block-start: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .article-body h2 {
+      margin: 2.5rem 0 0.75rem;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      text-wrap: balance;
+      word-break: keep-all;
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
+    .article-body p {
+      margin: 0 0 1.25rem;
+      text-wrap: pretty;
+    }
+
+    .article-body blockquote {
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      border-inline-start: 4px solid var(--accent);
+      background: var(--surface);
+      text-wrap: pretty;
+    }
+    .article-body blockquote p:last-child { margin: 0; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 2.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tags a {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      text-decoration: none;
+    }
+    .tags a:hover { background: var(--surface); }
+
+    .site-footer {
+      border-block-start: 1px solid var(--rule);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="#">サンプルニュース</a>
+      <nav class="site-nav" aria-label="カテゴリー">
+        <ul>
+          <li><a href="#">国内</a></li>
+          <li><a href="#">国際</a></li>
+          <li><a href="#">経済</a></li>
+          <li><a href="#" aria-current="page">文化</a></li>
+          <li><a href="#">科学・IT</a></li>
+          <li><a href="#">スポーツ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="#">トップ</a></li>
+        <li><a href="#">文化</a></li>
+        <li aria-current="page">記事</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header>
+        <p class="article-category">文化・図書館</p>
+        <h1 class="article-title">国立国会図書館が<wbr>所蔵資料の<wbr>デジタルアーカイブ化と<wbr>全文検索サービスの<wbr>提供範囲を<wbr>拡大へ</h1>
+        <p class="article-lead">国立国会図書館は、所蔵資料のデジタル化を加速させるとともに、本文テキストを対象とした全文検索サービスの提供範囲を広げる方針を明らかにした。研究者だけでなく、一般の利用者にとっても資料へのアクセスが大きく改善される見通しだ。</p>
+        <div class="article-meta">
+          <span>文化部</span>
+          <span>公開：<time datetime="2026-11-27T09:00+09:00">2026年11月27日 9:00</time></span>
+          <span>更新：<time datetime="2026-11-27T12:30+09:00">2026年11月27日 12:30</time></span>
+        </div>
+      </header>
+
+      <figure class="article-figure">
+        <div class="article-figure__placeholder" role="img" aria-label="図書館の書架のイメージ画像（プレースホルダー）">画像（プレースホルダー）</div>
+        <figcaption>デジタル化が進められる所蔵資料（イメージ）</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <p>国立国会図書館は27日、所蔵資料のデジタルアーカイブ化をさらに進め、全文検索サービスの対象を拡大すると発表した。これまで一部の資料に限られていた本文テキストの検索が、より幅広い年代・分野の資料で利用できるようになる。</p>
+
+        <p>同館によると、新たに対象となるのは明治期から昭和期にかけて刊行された図書や雑誌のほか、官公庁資料や博士論文など。光学文字認識（OCR）技術の精度向上により、旧字体や縦書きの資料でもテキスト化が可能になったことが背景にあるという。</p>
+
+        <h2>研究や地域資料の調査に期待</h2>
+
+        <p>全文検索の対象拡大により、利用者はタイトルや著者名だけでなく、本文中の語句から資料を探せるようになる。これまで目録情報だけでは見つけにくかった記述にもたどり着きやすくなり、歴史研究や地域資料の調査などでの活用が期待される。</p>
+
+        <blockquote>
+          <p>「国民共有の知的財産である所蔵資料を、誰もが、いつでも、どこからでも利用できる環境を整えていきたい」（同館担当者）</p>
+        </blockquote>
+
+        <h2>著作権への配慮と今後の計画</h2>
+
+        <p>一方で、著作権が存続している資料については、検索結果として該当箇所の一部のみを表示するなど、権利者への配慮を続ける。インターネットで本文を閲覧できる範囲は、著作権の保護期間が満了した資料や、権利処理が完了した資料が中心となる。</p>
+
+        <p>同館は今後数年をかけて段階的に対象を広げる計画で、利用者からの意見も踏まえながら、検索機能や閲覧画面の改善も進めていくとしている。</p>
+      </div>
+
+      <ul class="tags" aria-label="関連タグ">
+        <li><a href="#">国立国会図書館</a></li>
+        <li><a href="#">デジタルアーカイブ</a></li>
+        <li><a href="#">全文検索</a></li>
+        <li><a href="#">著作権</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 サンプルニュース（この記事はサンプルです）</p>
+  </footer>
+</body>
+</html>

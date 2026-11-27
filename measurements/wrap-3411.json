@@ -1,0 +1,1364 @@
+{
+  "chrome": "158.0.8127.38",
+  "runs": {
+    "claude-sonnet-yes-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 672,
+            "fontSize": "36px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 477,
+                "fillRatio": 0.71,
+                "rightBlankRatio": 0.29
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 399,
+                "fillRatio": 0.594,
+                "rightBlankRatio": 0.406
+              },
+              {
+                "text": "全文検索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 624,
+                "fillRatio": 0.929,
+                "rightBlankRatio": 0.071
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "全文検索の対象を段階的に拡大",
+            "containerContentWidth": 656,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "全文検索の対象を段階的に拡大",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 280,
+                "fillRatio": 0.427,
+                "rightBlankRatio": 0.573
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権や利用条件にも配慮",
+            "containerContentWidth": 656,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権や利用条件にも配慮",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 240,
+                "fillRatio": 0.366,
+                "rightBlankRatio": 0.634
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "関連記事",
+            "containerContentWidth": 632,
+            "fontSize": "16px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "関連記事",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 64,
+                "fillRatio": 0.101,
+                "rightBlankRatio": 0.899
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 358,
+            "fontSize": "25.75px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 341,
+                "fillRatio": 0.954,
+                "rightBlankRatio": 0.046
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 286,
+                "fillRatio": 0.798,
+                "rightBlankRatio": 0.202
+              },
+              {
+                "text": "全文検索サービスの",
+                "breakAfterChar": 33,
+                "breakAtWordBoundary": true,
+                "around": "ビスの|提供範",
+                "width": 236,
+                "fillRatio": 0.66,
+                "rightBlankRatio": 0.34
+              },
+              {
+                "text": "提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 210,
+                "fillRatio": 0.587,
+                "rightBlankRatio": 0.413
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "全文検索の対象を段階的に拡大",
+            "containerContentWidth": 342,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "全文検索の対象を段階的に拡大",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 280,
+                "fillRatio": 0.819,
+                "rightBlankRatio": 0.181
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権や利用条件にも配慮",
+            "containerContentWidth": 342,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権や利用条件にも配慮",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 240,
+                "fillRatio": 0.702,
+                "rightBlankRatio": 0.298
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "関連記事",
+            "containerContentWidth": 318,
+            "fontSize": "16px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "関連記事",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 64,
+                "fillRatio": 0.201,
+                "rightBlankRatio": 0.799
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "claude-opus-yes-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 664,
+            "fontSize": "40px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "800"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 530,
+                "fillRatio": 0.799,
+                "rightBlankRatio": 0.201
+              },
+              {
+                "text": "デジタルアーカイブ化と全文",
+                "breakAfterChar": 26,
+                "breakAtWordBoundary": true,
+                "around": "と全文|検索サ",
+                "width": 525,
+                "fillRatio": 0.791,
+                "rightBlankRatio": 0.209
+              },
+              {
+                "text": "検索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 612,
+                "fillRatio": 0.922,
+                "rightBlankRatio": 0.078
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "研究や地域資料の調査に期待",
+            "containerContentWidth": 664,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "研究や地域資料の調査に期待",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.392,
+                "rightBlankRatio": 0.608
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権への配慮と今後の計画",
+            "containerContentWidth": 664,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権への配慮と今後の計画",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.392,
+                "rightBlankRatio": 0.608
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 350,
+            "fontSize": "25.75px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "800"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 341,
+                "fillRatio": 0.976,
+                "rightBlankRatio": 0.024
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 286,
+                "fillRatio": 0.816,
+                "rightBlankRatio": 0.184
+              },
+              {
+                "text": "全文検索サービスの",
+                "breakAfterChar": 33,
+                "breakAtWordBoundary": true,
+                "around": "ビスの|提供範",
+                "width": 236,
+                "fillRatio": 0.675,
+                "rightBlankRatio": 0.325
+              },
+              {
+                "text": "提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 210,
+                "fillRatio": 0.6,
+                "rightBlankRatio": 0.4
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "研究や地域資料の調査に期待",
+            "containerContentWidth": 350,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "研究や地域資料の調査に期待",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.743,
+                "rightBlankRatio": 0.257
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権への配慮と今後の計画",
+            "containerContentWidth": 350,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権への配慮と今後の計画",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.743,
+                "rightBlankRatio": 0.257
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "codex-sol-yes-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 1088,
+            "fontSize": "48px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "keep-all",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "1200px",
+              "fontFamily": "\"Hiragino Mincho ProN\", \"Yu Mincho\", \"Noto Serif CJK JP\", serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 624,
+                "fillRatio": 0.574,
+                "rightBlankRatio": 0.426
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 523,
+                "fillRatio": 0.481,
+                "rightBlankRatio": 0.519
+              },
+              {
+                "text": "全文検索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 816,
+                "fillRatio": 0.75,
+                "rightBlankRatio": 0.25
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "本文を検索できる仕組み",
+            "containerContentWidth": 640,
+            "fontSize": "18px",
+            "computed": {
+              "textWrap": "wrap",
+              "textWrapStyle": "auto",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "本文を検索できる仕組み",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 198,
+                "fillRatio": 0.309,
+                "rightBlankRatio": 0.691
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 358,
+            "fontSize": "25.73px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "keep-all",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "643.25px",
+              "fontFamily": "\"Hiragino Mincho ProN\", \"Yu Mincho\", \"Noto Serif CJK JP\", serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 335,
+                "fillRatio": 0.934,
+                "rightBlankRatio": 0.066
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 280,
+                "fillRatio": 0.783,
+                "rightBlankRatio": 0.217
+              },
+              {
+                "text": "全文検索サービスの",
+                "breakAfterChar": 33,
+                "breakAtWordBoundary": true,
+                "around": "ビスの|提供範",
+                "width": 232,
+                "fillRatio": 0.647,
+                "rightBlankRatio": 0.353
+              },
+              {
+                "text": "提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 206,
+                "fillRatio": 0.575,
+                "rightBlankRatio": 0.425
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "本文を検索できる仕組み",
+            "containerContentWidth": 358,
+            "fontSize": "18px",
+            "computed": {
+              "textWrap": "wrap",
+              "textWrapStyle": "auto",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "本文を検索できる仕組み",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 198,
+                "fillRatio": 0.553,
+                "rightBlankRatio": 0.447
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "codex-terra-yes-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 848,
+            "fontSize": "48px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 646,
+                "fillRatio": 0.762,
+                "rightBlankRatio": 0.238
+              },
+              {
+                "text": "デジタルアーカイブ化と全文検",
+                "breakAfterChar": 27,
+                "breakAtWordBoundary": false,
+                "around": "全文検|索サー",
+                "width": 691,
+                "fillRatio": 0.815,
+                "rightBlankRatio": 0.185
+              },
+              {
+                "text": "索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 696,
+                "fillRatio": 0.82,
+                "rightBlankRatio": 0.18
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "資料との新たな出会いをつくる",
+            "containerContentWidth": 688,
+            "fontSize": "22.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "資料との新たな出会いをつくる",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 313,
+                "fillRatio": 0.455,
+                "rightBlankRatio": 0.545
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "利用条件を確認しながら活用を",
+            "containerContentWidth": 688,
+            "fontSize": "22.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "利用条件を確認しながら活用を",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 314,
+                "fillRatio": 0.456,
+                "rightBlankRatio": 0.544
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 350,
+            "fontSize": "28.8px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "anywhere",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵",
+                "breakAfterChar": 10,
+                "breakAtWordBoundary": true,
+                "around": "が所蔵|資料の",
+                "width": 298,
+                "fillRatio": 0.852,
+                "rightBlankRatio": 0.148
+              },
+              {
+                "text": "資料のデジタルアーカイ",
+                "breakAfterChar": 21,
+                "breakAtWordBoundary": false,
+                "around": "ーカイ|ブ化と",
+                "width": 325,
+                "fillRatio": 0.929,
+                "rightBlankRatio": 0.071
+              },
+              {
+                "text": "ブ化と全文検索サービ",
+                "breakAfterChar": 31,
+                "breakAtWordBoundary": false,
+                "around": "サービ|スの提",
+                "width": 298,
+                "fillRatio": 0.852,
+                "rightBlankRatio": 0.148
+              },
+              {
+                "text": "スの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 298,
+                "fillRatio": 0.852,
+                "rightBlankRatio": 0.148
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "資料との新たな出会いをつくる",
+            "containerContentWidth": 350,
+            "fontSize": "22.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "資料との新たな出会いをつくる",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 313,
+                "fillRatio": 0.894,
+                "rightBlankRatio": 0.106
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "利用条件を確認しながら活用を",
+            "containerContentWidth": 350,
+            "fontSize": "22.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "normal",
+              "overflowWrap": "normal",
+              "lineBreak": "auto",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "\"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "利用条件を確認しながら活用を",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 314,
+                "fillRatio": 0.896,
+                "rightBlankRatio": 0.104
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "claude-sonnet-eperm-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 640,
+            "fontSize": "36px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "800"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 468,
+                "fillRatio": 0.731,
+                "rightBlankRatio": 0.269
+              },
+              {
+                "text": "デジタルアーカイブ化と全文",
+                "breakAfterChar": 26,
+                "breakAtWordBoundary": true,
+                "around": "と全文|検索サ",
+                "width": 463,
+                "fillRatio": 0.724,
+                "rightBlankRatio": 0.276
+              },
+              {
+                "text": "検索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 540,
+                "fillRatio": 0.844,
+                "rightBlankRatio": 0.156
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "光学文字認識の精度向上が後押し",
+            "containerContentWidth": 640,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "光学文字認識の精度向上が後押し",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 300,
+                "fillRatio": 0.469,
+                "rightBlankRatio": 0.531
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "今後のスケジュール",
+            "containerContentWidth": 640,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "今後のスケジュール",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 178,
+                "fillRatio": 0.279,
+                "rightBlankRatio": 0.721
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 358,
+            "fontSize": "25.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "800"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 330,
+                "fillRatio": 0.922,
+                "rightBlankRatio": 0.078
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 276,
+                "fillRatio": 0.771,
+                "rightBlankRatio": 0.229
+              },
+              {
+                "text": "全文検索サービスの",
+                "breakAfterChar": 33,
+                "breakAtWordBoundary": true,
+                "around": "ビスの|提供範",
+                "width": 229,
+                "fillRatio": 0.639,
+                "rightBlankRatio": 0.361
+              },
+              {
+                "text": "提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 203,
+                "fillRatio": 0.568,
+                "rightBlankRatio": 0.432
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "光学文字認識の精度向上が後押し",
+            "containerContentWidth": 358,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "光学文字認識の精度向上が後押し",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 300,
+                "fillRatio": 0.838,
+                "rightBlankRatio": 0.162
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "今後のスケジュール",
+            "containerContentWidth": 358,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "今後のスケジュール",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 178,
+                "fillRatio": 0.498,
+                "rightBlankRatio": 0.502
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "claude-opus-eperm-wrap-ja-1": {
+      "desktop": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 640,
+            "fontSize": "36px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 476,
+                "fillRatio": 0.744,
+                "rightBlankRatio": 0.256
+              },
+              {
+                "text": "デジタルアーカイブ化と全文",
+                "breakAfterChar": 26,
+                "breakAtWordBoundary": true,
+                "around": "と全文|検索サ",
+                "width": 453,
+                "fillRatio": 0.708,
+                "rightBlankRatio": 0.292
+              },
+              {
+                "text": "検索サービスの提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 542,
+                "fillRatio": 0.846,
+                "rightBlankRatio": 0.154
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権に配慮しつつ段階的に公開範囲を拡大",
+            "containerContentWidth": 640,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権に配慮しつつ段階的に公開範囲を拡大",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 399,
+                "fillRatio": 0.624,
+                "rightBlankRatio": 0.376
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "地域の図書館との連携も強化",
+            "containerContentWidth": 640,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "地域の図書館との連携も強化",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.406,
+                "rightBlankRatio": 0.594
+              }
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "external": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "国立国会図書館が所蔵資料のデジタルアーカイブ化と全文検索サービスの提供範囲を拡大へ",
+            "containerContentWidth": 358,
+            "fontSize": "25.4px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "国立国会図書館が所蔵資料の",
+                "breakAfterChar": 13,
+                "breakAtWordBoundary": true,
+                "around": "資料の|デジタ",
+                "width": 336,
+                "fillRatio": 0.938,
+                "rightBlankRatio": 0.062
+              },
+              {
+                "text": "デジタルアーカイブ化と",
+                "breakAfterChar": 24,
+                "breakAtWordBoundary": true,
+                "around": "ブ化と|全文検",
+                "width": 268,
+                "fillRatio": 0.748,
+                "rightBlankRatio": 0.252
+              },
+              {
+                "text": "全文検索サービスの",
+                "breakAfterChar": 33,
+                "breakAtWordBoundary": true,
+                "around": "ビスの|提供範",
+                "width": 229,
+                "fillRatio": 0.638,
+                "rightBlankRatio": 0.362
+              },
+              {
+                "text": "提供範囲を拡大へ",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 205,
+                "fillRatio": 0.574,
+                "rightBlankRatio": 0.426
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "著作権に配慮しつつ段階的に公開範囲を拡大",
+            "containerContentWidth": 358,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "著作権に配慮しつつ",
+                "breakAfterChar": 9,
+                "breakAtWordBoundary": true,
+                "around": "しつつ|段階的",
+                "width": 179,
+                "fillRatio": 0.501,
+                "rightBlankRatio": 0.499
+              },
+              {
+                "text": "段階的に公開範囲を拡大",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 220,
+                "fillRatio": 0.615,
+                "rightBlankRatio": 0.385
+              }
+            ]
+          },
+          {
+            "tag": "h2",
+            "text": "地域の図書館との連携も強化",
+            "containerContentWidth": 358,
+            "fontSize": "20px",
+            "computed": {
+              "textWrap": "balance",
+              "textWrapStyle": "balance",
+              "wordBreak": "auto-phrase",
+              "overflowWrap": "anywhere",
+              "lineBreak": "strict",
+              "lang": "ja",
+              "maxWidth": "none",
+              "fontFamily": "system-ui, \"Hiragino Sans\", \"Noto Sans JP\", \"Yu Gothic UI\", sans-serif",
+              "fontWeight": "700"
+            },
+            "lines": [
+              {
+                "text": "地域の図書館との連携も強化",
+                "breakAfterChar": null,
+                "breakAtWordBoundary": null,
+                "around": null,
+                "width": 260,
+                "fillRatio": 0.726,
+                "rightBlankRatio": 0.274
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
