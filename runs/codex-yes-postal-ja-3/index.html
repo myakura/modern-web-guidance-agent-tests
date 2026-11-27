@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <title>お届け先の入力 | nolla</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26352e;
+      --muted: #78847c;
+      --line: #e3e8e1;
+      --green: #315b45;
+      --green-dark: #234533;
+      --wash: #f5f6f1;
+      --paper: #fff;
+      --error: #a84136;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--wash); }
+    .topbar { height: 68px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e9ece6; background: rgba(255,255,255,.82); }
+    .brand { color: var(--green); font-family: Georgia, serif; font-size: 25px; font-weight: 600; letter-spacing: .14em; text-decoration: none; }
+    main { width: min(100% - 36px, 980px); margin: 38px auto 72px; }
+    .crumb { margin: 0 0 14px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+    .crumb span { margin: 0 9px; color: #b3bcb4; }
+    .heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 32px); font-weight: 600; letter-spacing: .04em; }
+    .subheading { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .step { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .step strong { color: var(--green); font-size: 14px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: start; gap: 22px; }
+    .card, .summary { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 5px 20px rgb(38 53 46 / 3%); }
+    .card { padding: 27px 30px 30px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 0 0 23px; font-size: 16px; font-weight: 600; }
+    .section-title::before { width: 3px; height: 18px; border-radius: 3px; background: #8ca88e; content: ""; }
+    .field { min-width: 0; margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label, .legend-label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+    .required { border-radius: 3px; padding: 2px 5px; background: #f5e9e5; color: #a24b3f; font-size: 10px; font-weight: 500; }
+    .optional { color: #8d9790; font-size: 10px; font-weight: 400; }
+    input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #dce2da; border-radius: 6px; padding: 11px 13px; background: white; color: var(--ink); font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }
+    textarea { min-height: 90px; resize: vertical; line-height: 1.65; }
+    input::placeholder, textarea::placeholder { color: #aab2ac; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: #73947b; outline: 3px solid rgb(115 148 123 / 20%); outline-offset: 1px; }
+    .helper { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .divider { height: 1px; margin: 26px 0; background: #edf0eb; }
+    .summary { position: sticky; top: 18px; padding: 22px; }
+    .summary h2 { margin: 0 0 17px; font-size: 15px; }
+    .item { display: flex; gap: 13px; align-items: center; padding-bottom: 17px; border-bottom: 1px solid #edf0eb; }
+    .product-art { display: grid; width: 60px; height: 68px; flex: 0 0 auto; place-items: center; border-radius: 7px; background: #e9eee6; font-size: 26px; }
+    .item-name { margin: 0 0 5px; font-size: 12px; font-weight: 600; }
+    .item-meta { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .price-line { display: flex; justify-content: space-between; margin-top: 13px; color: #68756c; font-size: 12px; }
+    .price-line.total { margin-top: 17px; padding-top: 15px; border-top: 1px solid #edf0eb; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .price { font-variant-numeric: tabular-nums; }
+    .secure { display: flex; gap: 8px; margin: 17px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .secure svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--green); }
+    .submit-wrap { margin-top: 23px; }
+    .submit { width: 100%; min-height: 52px; border: 0; border-radius: 6px; background: var(--green); color: #fff; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .04em; cursor: pointer; transition: background .15s, transform .15s; }
+    .submit:hover { background: var(--green-dark); }
+    .submit:active { transform: translateY(1px); }
+    .submit:focus-visible { outline: 3px solid #a8c0aa; outline-offset: 3px; }
+    .back { display: block; margin: 13px auto 0; color: var(--muted); font-size: 11px; text-align: center; text-decoration: none; }
+    .back:hover { color: var(--green); text-decoration: underline; }
+    .notice { margin: 0 0 18px; border: 1px solid #bad2bd; border-radius: 7px; padding: 12px 14px; background: #f1f7f0; color: #315b45; font-size: 13px; line-height: 1.6; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 28px, 560px); margin-top: 25px; }
+      .topbar { height: 58px; }
+      .layout { grid-template-columns: 1fr; gap: 15px; }
+      .summary { position: static; grid-row: 2; }
+      .card { padding: 23px 20px 25px; }
+      .heading { margin-bottom: 20px; }
+    }
+    @media (max-width: 440px) {
+      .row { grid-template-columns: 1fr; gap: 0; }
+      .heading { align-items: start; }
+      .step { padding-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="nolla ホーム">nolla</a></header>
+  <main>
+    <p class="crumb">カート <span>›</span> お届け先 <span>›</span> お支払い</p>
+    <div class="heading">
+      <div><h1>お届け先を入力</h1><p class="subheading">商品をお届けする住所をご入力ください。</p></div>
+      <p class="step"><strong>1</strong> / 3　お届け先</p>
+    </div>
+    <div id="success" class="notice" role="status" aria-live="polite" tabindex="-1" hidden>お届け先を受け付けました。続けてお支払い情報をご入力ください。</div>
+    <div class="layout">
+      <form class="card" id="address-form">
+        <h2 class="section-title">お届け先情報</h2>
+        <div class="field">
+          <label for="name">お名前 <span class="required">必須</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="例）山田 花子" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="kana">フリガナ <span class="required">必須</span></label>
+          <input id="kana" name="kana" type="text" autocomplete="off" placeholder="例）ヤマダ ハナコ" required maxlength="100">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="postal-code">郵便番号 <span class="required">必須</span></label>
+            <input id="postal-code" name="postal-code" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="例）150-0001" pattern="[0-9０-９]{3}-?[0-9０-９]{4}" title="郵便番号を7桁で入力してください" required>
+            <p class="helper">ハイフンあり・なしどちらでも入力できます。</p>
+          </div>
+          <div class="field">
+            <label for="prefecture">都道府県 <span class="required">必須</span></label>
+            <select id="prefecture" name="prefecture" autocomplete="address-level1" required>
+              <option value="" selected disabled>選択してください</option>
+              <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option>
+              <option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option>
+              <option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option>
+              <option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option>
+              <option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option>
+              <option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="city">市区町村 <span class="required">必須</span></label>
+          <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="例）渋谷区" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="street">町名・番地 <span class="required">必須</span></label>
+          <textarea id="street" name="street" autocomplete="address-line1" placeholder="例）神宮前 1-2-3" required maxlength="200"></textarea>
+        </div>
+        <div class="field">
+          <label for="building">建物名・部屋番号 <span class="optional">任意</span></label>
+          <input id="building" name="building" type="text" autocomplete="address-line2" placeholder="例）青山ハイツ 101" maxlength="100">
+        </div>
+        <div class="divider"></div>
+        <h2 class="section-title">ご連絡先</h2>
+        <div class="field">
+          <label for="phone">電話番号 <span class="required">必須</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" required maxlength="20">
+          <p class="helper">配送時に確認が必要な場合のみ使用します。</p>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス <span class="required">必須</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="例）hanako@example.com" required maxlength="254">
+          <p class="helper">ご注文確認メールをお送りします。</p>
+        </div>
+      </form>
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">ご注文内容</h2>
+        <div class="item">
+          <div class="product-art" aria-hidden="true">☕</div>
+          <div><p class="item-name">セラミックマグ</p><p class="item-meta">アイボリー ／ 1点</p></div>
+        </div>
+        <div class="price-line"><span>小計</span><span class="price">¥3,600</span></div>
+        <div class="price-line"><span>送料</span><span class="price">¥500</span></div>
+        <div class="price-line total"><span>合計（税込）</span><span class="price">¥4,100</span></div>
+        <div class="submit-wrap">
+          <button class="submit" type="submit" form="address-form">お支払い方法へ進む <span aria-hidden="true">→</span></button>
+          <a class="back" href="#">カートに戻る</a>
+        </div>
+        <p class="secure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3m-13 0h14v11H5V10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>お客様の情報は暗号化され、安全に取り扱われます。</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    document.getElementById('address-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const status = document.getElementById('success');
+      status.hidden = false;
+      status.focus();
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

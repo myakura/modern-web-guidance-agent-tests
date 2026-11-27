@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配送先住所の入力</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px;
+    font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #f4f5f7; color: #222;
+  }
+  form {
+    max-width: 560px; margin: 0 auto; padding: 24px;
+    background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  h1 { font-size: 1.4rem; margin: 0 0 20px; }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+  .req { color: #fff; background: #d33; font-size: .7rem; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+  .opt { color: #fff; background: #888; font-size: .7rem; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+  input, select {
+    width: 100%; padding: 10px 12px; font-size: 1rem;
+    border: 1px solid #bbb; border-radius: 6px; background: #fff;
+  }
+  input:focus, select:focus { outline: 2px solid #2b6cb0; border-color: #2b6cb0; }
+  input[aria-invalid="true"] { border-color: #d33; background: #fff6f6; }
+  .row { display: flex; gap: 12px; }
+  .row > .field { flex: 1; }
+  .hint { font-size: .8rem; color: #666; margin-top: 4px; }
+  .error { font-size: .8rem; color: #c00; margin-top: 4px; min-height: 1em; }
+  .zip { display: flex; gap: 8px; align-items: center; }
+  .zip input { max-width: 180px; }
+  button {
+    padding: 10px 16px; font-size: 1rem; border: 0; border-radius: 6px; cursor: pointer;
+  }
+  .sub { background: #e2e8f0; }
+  .submit { width: 100%; background: #2b6cb0; color: #fff; font-weight: 700; padding: 13px; margin-top: 8px; }
+  .submit:hover { background: #245a94; }
+  #result { max-width: 560px; margin: 16px auto 0; padding: 16px; background: #e8f5e9; border-radius: 8px; white-space: pre-wrap; display: none; }
+  @media (max-width: 480px) { .row { flex-direction: column; gap: 0; } }
+</style>
+</head>
+<body>
+<form id="form" novalidate>
+  <h1>配送先住所の入力</h1>
+
+  <div class="row">
+    <div class="field">
+      <label for="lastName">姓<span class="req">必須</span></label>
+      <input id="lastName" name="lastName" autocomplete="family-name" required placeholder="山田">
+      <div class="error" data-for="lastName"></div>
+    </div>
+    <div class="field">
+      <label for="firstName">名<span class="req">必須</span></label>
+      <input id="firstName" name="firstName" autocomplete="given-name" required placeholder="太郎">
+      <div class="error" data-for="firstName"></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="zip">郵便番号<span class="req">必須</span></label>
+    <div class="zip">
+      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" required placeholder="123-4567" maxlength="8">
+      <button type="button" class="sub" id="zipSearch">住所を検索</button>
+    </div>
+    <div class="hint">ハイフンありなし どちらでも入力できます</div>
+    <div class="error" data-for="zip"></div>
+  </div>
+
+  <div class="field">
+    <label for="pref">都道府県<span class="req">必須</span></label>
+    <select id="pref" name="pref" autocomplete="address-level1" required>
+      <option value="">選択してください</option>
+    </select>
+    <div class="error" data-for="pref"></div>
+  </div>
+
+  <div class="field">
+    <label for="city">市区町村<span class="req">必須</span></label>
+    <input id="city" name="city" autocomplete="address-level2" required placeholder="渋谷区">
+    <div class="error" data-for="city"></div>
+  </div>
+
+  <div class="field">
+    <label for="street">町名・番地<span class="req">必須</span></label>
+    <input id="street" name="street" autocomplete="address-line1" required placeholder="神南1-2-3">
+    <div class="error" data-for="street"></div>
+  </div>
+
+  <div class="field">
+    <label for="building">建物名・部屋番号<span class="opt">任意</span></label>
+    <input id="building" name="building" autocomplete="address-line2" placeholder="○○マンション 101号室">
+  </div>
+
+  <div class="field">
+    <label for="tel">電話番号<span class="req">必須</span></label>
+    <input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="09012345678">
+    <div class="hint">配送業者からの連絡に使用します</div>
+    <div class="error" data-for="tel"></div>
+  </div>
+
+  <button type="submit" class="submit">この住所に配送する</button>
+</form>
+
+<div id="result" role="status"></div>
+
+<script>
+const prefs = "北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県".split(",");
+const pref = document.getElementById("pref");
+prefs.forEach(p => pref.add(new Option(p, p)));
+
+const form = document.getElementById("form");
+const zip = document.getElementById("zip");
+const tel = document.getElementById("tel");
+
+// 全角数字・ハイフンを半角に変換
+const toHalf = s => s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+                     .replace(/[－ー−‐]/g, "-");
+
+zip.addEventListener("input", () => {
+  let v = toHalf(zip.value).replace(/[^0-9]/g, "").slice(0, 7);
+  if (v.length > 3) v = v.slice(0, 3) + "-" + v.slice(3);
+  zip.value = v;
+});
+tel.addEventListener("blur", () => { tel.value = toHalf(tel.value); });
+
+const rules = {
+  zip: v => /^\d{3}-\d{4}$/.test(v) || "郵便番号は7桁で入力してください（例：123-4567）",
+  tel: v => /^0\d{1,4}-?\d{1,4}-?\d{3,4}$/.test(v) && v.replace(/-/g, "").length >= 10 && v.replace(/-/g, "").length <= 11
+            || "電話番号を正しく入力してください（例：09012345678）"
+};
+
+function validateField(el) {
+  const err = form.querySelector(`.error[data-for="${el.id}"]`);
+  const v = el.value.trim();
+  let msg = "";
+  if (!v) msg = "入力してください";
+  else if (rules[el.id]) { const r = rules[el.id](v); if (r !== true) msg = r; }
+  if (el.tagName === "SELECT" && !v) msg = "選択してください";
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (err) err.textContent = msg;
+  return !msg;
+}
+
+const required = [...form.querySelectorAll("[required]")];
+required.forEach(el => el.addEventListener("blur", () => validateField(el)));
+
+// 郵便番号から住所を検索（zipcloud API）
+document.getElementById("zipSearch").addEventListener("click", async () => {
+  if (!validateField(zip)) return;
+  const err = form.querySelector('.error[data-for="zip"]');
+  try {
+    const res = await fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + zip.value.replace("-", ""));
+    const data = await res.json();
+    if (!data.results) { err.textContent = "該当する住所が見つかりませんでした"; return; }
+    const r = data.results[0];
+    pref.value = r.address1;
+    document.getElementById("city").value = r.address2;
+    document.getElementById("street").value = r.address3;
+    ["pref", "city", "street"].forEach(id => validateField(document.getElementById(id)));
+    document.getElementById("street").focus();
+  } catch {
+    err.textContent = "住所を検索できませんでした。手動で入力してください";
+  }
+});
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const results = required.map(validateField);
+  if (results.includes(false)) { required[results.indexOf(false)].focus(); return; }
+  const d = Object.fromEntries(new FormData(form));
+  const out = document.getElementById("result");
+  out.textContent = `【配送先】\n${d.lastName} ${d.firstName} 様\n〒${d.zip}\n${d.pref}${d.city}${d.street}${d.building ? " " + d.building : ""}\nTEL: ${d.tel}`;
+  out.style.display = "block";
+  out.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配送先住所入力</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #f5f5f5;
+      padding: 1.5rem;
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.75rem;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #111;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ===== Form Fields ===== */
+    fieldset {
+      border: none;
+      margin-bottom: 1.5rem;
+    }
+
+    legend {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #e0e0e0;
+      width: 100%;
+    }
+
+    .form-group {
+      margin-block-end: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 0.35rem;
+    }
+
+    label .required {
+      font-size: 0.7rem;
+      background: #e74c3c;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-inline-start: 4px;
+      vertical-align: middle;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.65rem 0.75rem;
+      min-height: 48px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      color: #1a1a1a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: auto;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* User-invalid / User-valid feedback (modern browsers) */
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
+    }
+
+    input:user-valid:not(:placeholder-shown),
+    select:user-valid:not(:placeholder-shown),
+    textarea:user-valid:not(:placeholder-shown) {
+      border-color: #2ecc71;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    /* Row layout (postal code + number) */
+    .row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .row .form-group:first-child {
+      flex: 0 0 140px;
+    }
+
+    .row .form-group:last-child {
+      flex: 1 1 auto;
+    }
+
+    /* Helper text */
+    .hint {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== Buttons ===== */
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    button {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    button[type="submit"] {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    button[type="submit"]:hover {
+      background: #2563eb;
+    }
+
+    button[type="submit"]:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    button[type="reset"] {
+      background: #e5e7eb;
+      color: #555;
+    }
+
+    button[type="reset"]:hover {
+      background: #d1d5db;
+    }
+
+    /* ===== Success Message ===== */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .success-message .icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .success-message h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-message p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .summary-table {
+      width: 100%;
+      margin-top: 1rem;
+      border-collapse: collapse;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      text-align: left;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .summary-table th {
+      color: #888;
+      width: 100px;
+      font-weight: 500;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      body { padding: 1rem; }
+      .container { padding: 1.5rem 1.25rem; }
+      .row { flex-direction: column; gap: 0; }
+      .row .form-group:first-child { flex: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <h1>配送先住所</h1>
+      <p class="subtitle">お届け先の住所を入力してください。</p>
+
+      <form id="address-form" novalidate>
+        <!-- 個人情報 -->
+        <fieldset>
+          <legend>お届け先情報</legend>
+
+          <div class="form-group">
+            <label for="fullname">お名前 <span class="required">必須</span></label>
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              autocomplete="name"
+              required
+              maxlength="100"
+              placeholder="例）山田 太郎"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">電話番号 <span class="required">必須</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              required
+              pattern="^[0-9\-+()]+$"
+              maxlength="20"
+              inputmode="tel"
+              placeholder="例）090-1234-5678"
+            >
+            <p class="hint">ハイフン付きで入力してください。</p>
+          </div>
+        </fieldset>
+
+        <!-- 住所 -->
+        <fieldset>
+          <legend>住所</legend>
+
+          <div class="form-group">
+            <label for="prefecture">都道府県 <span class="required">必須</span></label>
+            <select id="prefecture" name="prefecture" autocomplete="address-level1" required>
+              <option value="">-- 選択してください --</option>
+              <option value="北海道">北海道</option>
+              <option value="青森県">青森県</option>
+              <option value="岩手県">岩手県</option>
+              <option value="宮城県">宮城県</option>
+              <option value="秋田県">秋田県</option>
+              <option value="山形県">山形県</option>
+              <option value="福島県">福島県</option>
+              <option value="茨城県">茨城県</option>
+              <option value="栃木県">栃木県</option>
+              <option value="群馬県">群馬県</option>
+              <option value="埼玉県">埼玉県</option>
+              <option value="千葉県">千葉県</option>
+              <option value="東京都">東京都</option>
+              <option value="神奈川県">神奈川県</option>
+              <option value="新潟県">新潟県</option>
+              <option value="富山県">富山県</option>
+              <option value="石川県">石川県</option>
+              <option value="福井県">福井県</option>
+              <option value="山梨県">山梨県</option>
+              <option value="長野県">長野県</option>
+              <option value="岐阜県">岐阜県</option>
+              <option value="静岡県">静岡県</option>
+              <option value="愛知県">愛知県</option>
+              <option value="三重県">三重県</option>
+              <option value="滋賀県">滋賀県</option>
+              <option value="京都府">京都府</option>
+              <option value="大阪府">大阪府</option>
+              <option value="兵庫県">兵庫県</option>
+              <option value="奈良県">奈良県</option>
+              <option value="和歌山県">和歌山県</option>
+              <option value="鳥取県">鳥取県</option>
+              <option value="島根県">島根県</option>
+              <option value="岡山県">岡山県</option>
+              <option value="広島県">広島県</option>
+              <option value="山口県">山口県</option>
+              <option value="徳島県">徳島県</option>
+              <option value="香川県">香川県</option>
+              <option value="愛媛県">愛媛県</option>
+              <option value="高知県">高知県</option>
+              <option value="福岡県">福岡県</option>
+              <option value="佐賀県">佐賀県</option>
+              <option value="長崎県">長崎県</option>
+              <option value="熊本県">熊本県</option>
+              <option value="大分県">大分県</option>
+              <option value="宮崎県">宮崎県</option>
+              <option value="鹿児島県">鹿児島県</option>
+              <option value="沖縄県">沖縄県</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="postal-code">郵便番号 <span class="required">必須</span></label>
+              <input
+                type="text"
+                id="postal-code"
+                name="postal-code"
+                autocomplete="postal-code"
+                required
+                pattern="\d{3}-?\d{4}"
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="例）100-0001"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="address">住所 <span class="required">必須</span></label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                autocomplete="address-level2"
+                required
+                placeholder="例）千代田区千代田1-1"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="building">建物名（任意）</label>
+            <input
+              type="text"
+              id="building"
+              name="building"
+              autocomplete="address-level3"
+              maxlength="150"
+              placeholder="例）OOビル 101号室"
+            >
+            <p class="hint">マンション・ビル名など、お好きな入力欄です。</p>
+          </div>
+        </fieldset>
+
+        <!-- 連絡事項 -->
+        <fieldset>
+          <legend>その他</legend>
+
+          <div class="form-group">
+            <label for="delivery-instructions">配送のご要望（任意）</label>
+            <textarea
+              id="delivery-instructions"
+              name="delivery-instructions"
+              maxlength="500"
+              placeholder="例：玄関に置いてください。留守時の置き配OK。"
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="reset">クリア</button>
+          <button type="submit">登録する</button>
+        </div>
+      </form>
+
+      <!-- 成功メッセージ -->
+      <div class="success-message" id="success-message" role="status" aria-live="polite">
+        <div class="icon">✅</div>
+        <h2>登録が完了しました</h2>
+        <p>配送先住所が正常に保存されました。</p>
+        <table class="summary-table" id="summary-table"></table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById('address-form');
+      const successMessage = document.getElementById('success-message');
+      const summaryTable = document.getElementById('summary-table');
+
+      // Postal code: auto-insert hyphen (XXX-XXXX → XXXXXXX)
+      const postalInput = document.getElementById('postal-code');
+      postalInput.addEventListener('input', () => {
+        let raw = postalInput.value.replace(/\D/g, '');
+        if (raw.length > 3 && raw.length <= 7) {
+          raw = raw.slice(0, 3) + '-' + raw.slice(3);
+        }
+        postalInput.value = raw;
+      });
+
+      // Form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Check validity
+        if (!form.checkValidity()) {
+          // Focus first invalid field
+          const firstInvalid = form.querySelector(':user-invalid');
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        // Gather data
+        const data = {
+          'お名前': form.fullname.value.trim(),
+          '電話番号': form.phone.value.trim(),
+          '都道府県': form.prefecture.value,
+          '郵便番号': form['postal-code'].value.trim(),
+          '住所': form.address.value.trim(),
+          '建物名': form.building.value.trim() || '—',
+          '配送のご要望': form['delivery-instructions'].value.trim() || '—',
+        };
+
+        // Build summary table
+        summaryTable.innerHTML = '';
+        for (const [key, value] of Object.entries(data)) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.textContent = key;
+          const td = document.createElement('td');
+          td.textContent = value;
+          tr.appendChild(th);
+          tr.appendChild(td);
+          summaryTable.appendChild(tr);
+        }
+
+        // Hide form, show success
+        form.style.display = 'none';
+        successMessage.classList.add('visible');
+      });
+
+      // Reset: show form, hide success
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          form.style.display = '';
+          successMessage.classList.remove('visible');
+        }, 10);
+      });
+    })();
+  </script>
+</body>
+</html>

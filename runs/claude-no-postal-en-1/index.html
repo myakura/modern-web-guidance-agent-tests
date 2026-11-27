@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Address</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --text: #1d2330; --muted: #5d6677;
+    --border: #c5cbd6; --accent: #2457d6; --error: #c4281c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171d; --card: #1e232c; --text: #e8ebf0; --muted: #9aa3b2;
+      --border: #3a4252; --accent: #7aa2ff; --error: #ff7b72; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--text);
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; background: var(--card);
+    padding: 28px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  .sub { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+  .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .field { margin-bottom: 16px; display: flex; flex-direction: column; }
+  .full { grid-column: 1 / -1; }
+  label { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select { font: inherit; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--card); color: var(--text); width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
+  .err { color: var(--error); font-size: .82rem; min-height: 1.1em; margin-top: 3px; }
+  .check { flex-direction: row; align-items: center; gap: 8px; }
+  .check input { width: auto; }
+  .check label { margin: 0; font-weight: 400; }
+  button { font: inherit; font-weight: 600; width: 100%; padding: 12px; border: 0;
+    border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button { color: #0b1220; } }
+  button:hover { filter: brightness(1.08); }
+  #result { margin-top: 20px; padding: 14px; border-radius: 8px; border: 1px solid var(--border);
+    white-space: pre-line; display: none; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 0; } main { padding: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shipping address</h1>
+  <p class="sub">Fields marked * are required.</p>
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="name">Full name *</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <div class="err" id="name-err"></div>
+    </div>
+    <div class="field">
+      <label for="country">Country *</label>
+      <select id="country" name="country" autocomplete="country" required>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="GB">United Kingdom</option>
+        <option value="AU">Australia</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+        <option value="JP">Japan</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="addr1">Address line 1 *</label>
+      <input id="addr1" name="addr1" autocomplete="address-line1" required>
+      <div class="err" id="addr1-err"></div>
+    </div>
+    <div class="field">
+      <label for="addr2">Address line 2 <span class="opt">(optional)</span></label>
+      <input id="addr2" name="addr2" autocomplete="address-line2">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="city">City *</label>
+        <input id="city" name="city" autocomplete="address-level2" required>
+        <div class="err" id="city-err"></div>
+      </div>
+      <div class="field">
+        <label for="state" id="state-label">State *</label>
+        <input id="state" name="state" autocomplete="address-level1" required>
+        <div class="err" id="state-err"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="zip" id="zip-label">ZIP code *</label>
+        <input id="zip" name="zip" autocomplete="postal-code" required>
+        <div class="err" id="zip-err"></div>
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="opt">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+        <div class="err" id="phone-err"></div>
+      </div>
+    </div>
+    <div class="field check">
+      <input type="checkbox" id="billing" name="billing" checked>
+      <label for="billing">Billing address is the same as shipping</label>
+    </div>
+    <button type="submit">Save address</button>
+  </form>
+  <div id="result" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $('f');
+
+const COUNTRIES = {
+  US: { zip: /^\d{5}(-\d{4})?$/, zipLabel: 'ZIP code', zipHint: 'Enter a valid ZIP code (e.g. 94103)', state: 'State', req: true },
+  CA: { zip: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, zipLabel: 'Postal code', zipHint: 'Enter a valid postal code (e.g. K1A 0B1)', state: 'Province', req: true },
+  GB: { zip: /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s?\d[A-Za-z]{2}$/, zipLabel: 'Postcode', zipHint: 'Enter a valid postcode (e.g. SW1A 1AA)', state: 'County', req: false },
+  AU: { zip: /^\d{4}$/, zipLabel: 'Postcode', zipHint: 'Enter a 4-digit postcode', state: 'State / Territory', req: true },
+  DE: { zip: /^\d{5}$/, zipLabel: 'Postal code', zipHint: 'Enter a 5-digit postal code', state: 'State', req: false },
+  FR: { zip: /^\d{5}$/, zipLabel: 'Postal code', zipHint: 'Enter a 5-digit postal code', state: 'Region', req: false },
+  JP: { zip: /^\d{3}-?\d{4}$/, zipLabel: 'Postal code', zipHint: 'Enter a valid postal code (e.g. 100-0001)', state: 'Prefecture', req: true },
+  OTHER: { zip: /^.{2,12}$/, zipLabel: 'Postal code', zipHint: 'Enter a valid postal code', state: 'State / Region', req: false },
+};
+
+function setError(id, msg) {
+  $(id + '-err').textContent = msg || '';
+  $(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (msg) $(id).setAttribute('aria-describedby', id + '-err');
+}
+
+function updateCountry() {
+  const c = COUNTRIES[$('country').value];
+  const mark = c.req ? ' *' : ' (optional)';
+  $('state-label').textContent = c.state + mark;
+  $('state').required = c.req;
+  $('zip-label').textContent = c.zipLabel + ' *';
+  $('zip').placeholder = '';
+  setError('state', ''); setError('zip', '');
+}
+
+const checks = {
+  name: v => v.trim().length < 2 ? 'Please enter your full name.' : '',
+  addr1: v => v.trim().length < 3 ? 'Please enter your street address.' : '',
+  city: v => !v.trim() ? 'Please enter your city.' : '',
+  state: v => COUNTRIES[$('country').value].req && !v.trim() ? 'Please enter your ' + COUNTRIES[$('country').value].state.toLowerCase() + '.' : '',
+  zip: v => {
+    const c = COUNTRIES[$('country').value];
+    return !v.trim() ? 'This field is required.' : (c.zip.test(v.trim()) ? '' : c.zipHint);
+  },
+  phone: v => v.trim() && !/^\+?[\d\s().-]{7,20}$/.test(v.trim()) ? 'Enter a valid phone number.' : '',
+};
+
+for (const id in checks) {
+  $(id).addEventListener('blur', () => setError(id, checks[id]($(id).value)));
+  $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') setError(id, checks[id]($(id).value)); });
+}
+$('country').addEventListener('change', updateCountry);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let first = null;
+  for (const id in checks) {
+    const msg = checks[id]($(id).value);
+    setError(id, msg);
+    if (msg && !first) first = $(id);
+  }
+  const out = $('result');
+  if (first) { first.focus(); out.style.display = 'none'; return; }
+  const d = Object.fromEntries(new FormData(form));
+  const cName = $('country').selectedOptions[0].textContent;
+  out.textContent = ['Address saved:', d.name, d.addr1, d.addr2,
+    [d.city, d.state, d.zip].filter(Boolean).join(', '), cName,
+    d.phone && 'Phone: ' + d.phone,
+    d.billing ? 'Billing: same as shipping' : 'Billing: different address'
+  ].filter(Boolean).join('\n');
+  out.style.display = 'block';
+});
+
+updateCountry();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>お届け先の入力 | nido</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202a24;
+      --muted: #778078;
+      --line: #e5e9e4;
+      --green: #326c50;
+      --green-dark: #26573f;
+      --paper: #fff;
+      --wash: #f7f8f5;
+      --red: #bc5147;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--wash); }
+    .topbar { height: 68px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.86); }
+    .topbar-inner { max-width: 1080px; height: 100%; margin: auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-family: Georgia,serif; font-size:22px; letter-spacing:.04em; }
+    .brand-mark { width:28px; height:28px; border-radius:9px 9px 9px 3px; background:var(--green); color:white; display:grid; place-items:center; font: bold 16px Georgia,serif; }
+    .secure { color:var(--muted); font-size:12px; display:flex; gap:7px; align-items:center; }
+    .secure svg { width:15px; height:15px; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 24px 72px; }
+    .back { color:var(--muted); font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; margin-bottom:25px; }
+    .back:hover { color:var(--green); }
+    .eyebrow { text-transform:uppercase; letter-spacing:.14em; color:var(--green); font-size:11px; font-weight:700; margin:0 0 10px; }
+    h1 { margin:0; font-size:30px; letter-spacing:.02em; font-weight:700; }
+    .intro { color:#727b73; font-size:14px; margin:10px 0 27px; line-height:1.8; }
+    .steps { display:flex; align-items:center; margin:0 0 28px; color:#969d97; font-size:12px; }
+    .step { display:flex; align-items:center; gap:9px; white-space:nowrap; }
+    .step-num { width:25px; height:25px; border-radius:50%; border:1px solid #d8ded8; display:grid; place-items:center; font-size:11px; }
+    .step.current { color:var(--green); font-weight:700; }
+    .step.current .step-num { background:var(--green); border-color:var(--green); color:white; }
+    .step-line { height:1px; background:#dce1dc; width:50px; margin:0 13px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 24px rgba(31,52,38,.035); padding:30px 34px 27px; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:17px; margin-bottom:23px; }
+    h2 { font-size:16px; margin:0; }
+    .required-note { font-size:11px; color:var(--muted); }
+    .required-note b { color:var(--red); font-weight:600; }
+    .field { margin:0 0 21px; }
+    .label-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    label, .group-label { font-size:13px; font-weight:600; }
+    .badge { color:var(--red); background:#fbf0ee; border-radius:3px; padding:2px 5px; font-size:10px; font-weight:600; }
+    .optional { color:#909891; background:#f1f3f0; border-radius:3px; padding:2px 5px; font-size:10px; }
+    input, select { width:100%; height:46px; padding:0 13px; border:1px solid #dce2dc; border-radius:6px; background:#fff; font:inherit; font-size:14px; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
+    input::placeholder { color:#b2b9b3; }
+    input:focus, select:focus { border-color:#679078; box-shadow:0 0 0 3px rgba(50,108,80,.1); }
+    input[aria-invalid="true"] { border-color:var(--red); }
+    .hint { color:#8b938c; font-size:11px; margin:7px 0 0; line-height:1.65; }
+    .error { color:var(--red); font-size:11px; margin:6px 0 0; display:none; }
+    .error.show { display:block; }
+    .inline { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .postal-row { display:grid; grid-template-columns: 1fr 130px; gap:10px; }
+    .lookup { border:1px solid #bdd0c2; color:var(--green); background:#f5faf6; border-radius:6px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+    .lookup:hover { background:#eaf3ec; }
+    .address-row { display:grid; grid-template-columns: 1fr 145px; gap:12px; }
+    .checkbox-line { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12px; font-weight:400; color:#515c53; line-height:1.6; }
+    .checkbox-line input { appearance:none; flex:0 0 17px; width:17px; height:17px; padding:0; margin:1px 0 0; border-radius:4px; border:1px solid #cbd3cc; cursor:pointer; }
+    .checkbox-line input:checked { background:var(--green); border-color:var(--green); }
+    .checkbox-line input:checked::after { content:""; display:block; width:8px; height:4px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg); margin:4px 0 0 3px; }
+    .divider { border:0; border-top:1px solid var(--line); margin:24px 0 21px; }
+    .form-actions { display:flex; flex-direction:column; align-items:center; gap:13px; margin-top:25px; }
+    .submit { width:100%; height:52px; border:0; border-radius:6px; background:var(--green); color:white; font:inherit; font-size:14px; font-weight:700; letter-spacing:.04em; cursor:pointer; transition:background .15s,transform .15s; }
+    .submit:hover { background:var(--green-dark); }
+    .submit:active { transform:translateY(1px); }
+    .submit-arrow { margin-left:8px; font-size:17px; vertical-align:-1px; }
+    .privacy { color:#8d958e; font-size:10px; display:flex; align-items:center; gap:5px; }
+    .privacy svg { width:13px; height:13px; }
+    .notice { display:none; padding:12px 14px; border-radius:6px; font-size:13px; line-height:1.6; margin:0 0 18px; }
+    .notice.success { display:block; color:#275840; background:#edf6ef; border:1px solid #d5e8d9; }
+    .notice.failure { display:block; color:var(--red); background:#fbf0ee; border:1px solid #efd6d2; }
+    footer { text-align:center; color:#9aa19b; font-size:10px; padding:0 20px 28px; }
+    @media (max-width:600px) {
+      .topbar { height:58px; }
+      .topbar-inner { padding:0 18px; }
+      main { padding:28px 16px 50px; }
+      h1 { font-size:25px; }
+      .intro { margin-bottom:22px; }
+      .steps { margin-bottom:21px; }
+      .step-line { width:auto; flex:1; margin:0 9px; }
+      .step { gap:6px; font-size:11px; }
+      .step-num { width:23px; height:23px; }
+      .card { padding:22px 18px; border-radius:10px; }
+      .inline { grid-template-columns:1fr; gap:0; }
+      .postal-row { grid-template-columns:1fr 110px; }
+      .address-row { grid-template-columns:1fr 112px; gap:9px; }
+      .field { margin-bottom:18px; }
+      .secure { font-size:0; }
+    }
+    @media (max-width:360px) { .step { font-size:10px; } .step-line { margin:0 6px; } .address-row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="nido ホーム"><span class="brand-mark">n</span>nido</a>
+      <div class="secure" aria-label="安全な接続">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3m-13 0h14v11H5V10Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        安全な接続
+      </div>
+    </div>
+  </header>
+  <main>
+    <a class="back" href="#" onclick="history.back(); return false;" aria-label="前の画面に戻る">← <span>お買い物に戻る</span></a>
+    <p class="eyebrow">CHECKOUT</p>
+    <h1>お届け先を入力</h1>
+    <p class="intro">商品をお届けする住所とご連絡先を入力してください。</p>
+    <nav class="steps" aria-label="購入手続きの進行状況">
+      <div class="step current" aria-current="step"><span class="step-num">1</span><span>お届け先</span></div>
+      <span class="step-line"></span>
+      <div class="step"><span class="step-num">2</span><span>お支払い</span></div>
+      <span class="step-line"></span>
+      <div class="step"><span class="step-num">3</span><span>ご注文完了</span></div>
+    </nav>
+    <form class="card" id="addressForm" novalidate>
+      <div class="card-head"><h2>お届け先情報</h2><span class="required-note"><b>*</b> 必須項目</span></div>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      <div class="inline">
+        <div class="field">
+          <div class="label-row"><label for="familyName">姓</label><span class="badge">必須</span></div>
+          <input id="familyName" name="familyName" autocomplete="family-name" placeholder="例）山田" required>
+          <p class="error">姓を入力してください。</p>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="givenName">名</label><span class="badge">必須</span></div>
+          <input id="givenName" name="givenName" autocomplete="given-name" placeholder="例）花子" required>
+          <p class="error">名を入力してください。</p>
+        </div>
+      </div>
+      <div class="inline">
+        <div class="field">
+          <div class="label-row"><label for="familyKana">セイ</label><span class="badge">必須</span></div>
+          <input id="familyKana" name="familyKana" autocomplete="off" placeholder="例）ヤマダ" required>
+          <p class="error">セイを入力してください。</p>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="givenKana">メイ</label><span class="badge">必須</span></div>
+          <input id="givenKana" name="givenKana" autocomplete="off" placeholder="例）ハナコ" required>
+          <p class="error">メイを入力してください。</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="postal">郵便番号</label><span class="badge">必須</span></div>
+        <div class="postal-row"><input id="postal" name="postal" inputmode="numeric" autocomplete="postal-code" placeholder="例）150-0001" maxlength="8" required><button class="lookup" id="lookup" type="button">住所を検索</button></div>
+        <p class="hint">ハイフンあり・なし、どちらでも入力できます。</p>
+        <p class="error">郵便番号を正しく入力してください。</p>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="prefecture">都道府県</label><span class="badge">必須</span></div>
+        <select id="prefecture" name="prefecture" autocomplete="address-level1" required>
+          <option value="">選択してください</option>
+          <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option>
+          <option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option>
+          <option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option>
+          <option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option>
+          <option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option>
+          <option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+        </select>
+        <p class="error">都道府県を選択してください。</p>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="city">市区町村・町名</label><span class="badge">必須</span></div>
+        <input id="city" name="city" autocomplete="address-level2" placeholder="例）渋谷区神宮前" required>
+        <p class="error">市区町村・町名を入力してください。</p>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="street">番地</label><span class="badge">必須</span></div>
+        <input id="street" name="street" autocomplete="address-line1" placeholder="例）1-2-3" required>
+        <p class="error">番地を入力してください。</p>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="building">建物名・部屋番号</label><span class="optional">任意</span></div>
+        <input id="building" name="building" autocomplete="address-line2" placeholder="例）nidoマンション 101号室">
+      </div>
+      <hr class="divider">
+      <div class="field">
+        <div class="label-row"><label for="phone">電話番号</label><span class="badge">必須</span></div>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678" required>
+        <p class="hint">配送に関する確認のため、日中つながる番号をご入力ください。</p>
+        <p class="error">電話番号を正しく入力してください。</p>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="email">メールアドレス</label><span class="badge">必須</span></div>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="例）hanako@example.com" required>
+        <p class="hint">ご注文内容の確認メールをお送りします。</p>
+        <p class="error">メールアドレスを正しく入力してください。</p>
+      </div>
+      <label class="checkbox-line"><input type="checkbox" name="saveAddress" checked><span>この住所を次回のお買い物でも使用する</span></label>
+      <div class="form-actions">
+        <button class="submit" type="submit">お支払い方法へ進む <span class="submit-arrow">→</span></button>
+        <span class="privacy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3m-13 0h14v11H5V10Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>お客様の情報は暗号化して安全に保護されます</span>
+      </div>
+    </form>
+  </main>
+  <footer>© 2025 nido. All rights reserved.</footer>
+  <script>
+    const form = document.getElementById('addressForm');
+    const notice = document.getElementById('notice');
+    const postal = document.getElementById('postal');
+    const phone = document.getElementById('phone');
+
+    function setError(input, invalid) {
+      input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      const message = input.closest('.field').querySelector('.error');
+      if (message) message.classList.toggle('show', invalid);
+      return invalid;
+    }
+
+    document.querySelectorAll('input:not([type="checkbox"]), select').forEach(input => {
+      input.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') validateField(input);
+      });
+      input.addEventListener('change', () => {
+        if (input.getAttribute('aria-invalid') === 'true') validateField(input);
+      });
+    });
+
+    function validateField(input) {
+      let invalid = !input.value.trim();
+      if (input === postal) invalid = !/^\d{3}-?\d{4}$/.test(input.value.trim());
+      if (input === phone) invalid = !/^[0-9０-９+＋()（）\-ー\s]{10,16}$/.test(input.value.trim());
+      if (input.type === 'email' && input.value.trim()) invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      return setError(input, invalid);
+    }
+
+    document.getElementById('lookup').addEventListener('click', async () => {
+      const code = postal.value.replace(/\D/g, '');
+      if (!/^\d{7}$/.test(code)) {
+        setError(postal, true);
+        postal.focus();
+        return;
+      }
+      const button = document.getElementById('lookup');
+      button.disabled = true;
+      button.textContent = '検索中…';
+      try {
+        const response = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${code}`);
+        const data = await response.json();
+        const address = data.results && data.results[0];
+        if (!address) throw new Error('住所が見つかりません');
+        document.getElementById('prefecture').value = address.address1;
+        document.getElementById('city').value = address.address2 + address.address3;
+        setError(postal, false);
+        document.getElementById('street').focus();
+      } catch (error) {
+        notice.className = 'notice failure';
+        notice.textContent = '住所を検索できませんでした。郵便番号をご確認いただくか、住所を直接入力してください。';
+      } finally {
+        button.disabled = false;
+        button.textContent = '住所を検索';
+      }
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      notice.className = 'notice';
+      const fields = [...form.querySelectorAll('input[required], select[required]')];
+      const invalidFields = fields.filter(validateField);
+      if (invalidFields.length) {
+        notice.className = 'notice failure';
+        notice.textContent = '入力内容をご確認ください。赤字の項目を修正してください。';
+        invalidFields[0].focus();
+        invalidFields[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      notice.className = 'notice success';
+      notice.textContent = 'お届け先情報を確認しました。次のお支払い画面へ進む準備ができました。';
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

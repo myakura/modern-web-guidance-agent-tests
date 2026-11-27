@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Shipping address — Forma</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202520;
+      --muted: #777e75;
+      --line: #e4e7e0;
+      --paper: #fff;
+      --canvas: #f7f7f4;
+      --green: #244b3b;
+      --green-dark: #193a2d;
+      --sage: #edf1eb;
+      --focus: #8aab86;
+      --radius: 5px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      height: 76px;
+      padding: 0 6.1%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(32,37,32,.07);
+    }
+    .brand { color: var(--ink); text-decoration: none; font-family: Georgia, serif; font-size: 27px; letter-spacing: -.08em; font-weight: 700; }
+    .brand span { color: #758773; }
+    .secure { display:flex; align-items:center; gap:8px; color:#666e65; font-size:12px; letter-spacing:.02em; }
+    .secure svg { width:15px; height:15px; }
+    main { max-width: 1120px; padding: 54px 32px 76px; margin: 0 auto; }
+    .layout { display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(300px, .8fr); gap:84px; align-items:start; }
+    .eyebrow { margin:0 0 13px; color:#68776a; font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4vw, 45px); line-height:1.12; font-weight:400; letter-spacing:-.035em; }
+    .intro { margin:12px 0 30px; color:var(--muted); font-size:14px; line-height:1.65; }
+    .steps { display:flex; align-items:center; gap:12px; margin:0 0 38px; color:#92978f; font-size:11px; letter-spacing:.03em; }
+    .step { display:flex; gap:8px; align-items:center; white-space:nowrap; }
+    .step-number { width:22px; height:22px; border:1px solid #d8ddd5; display:grid; place-items:center; border-radius:50%; font-size:10px; }
+    .step.active { color:var(--green); font-weight:650; }
+    .step.active .step-number { color:#fff; background:var(--green); border-color:var(--green); }
+    .step-line { width:42px; height:1px; background:#dfe2dc; }
+    form { max-width:625px; }
+    .section-title { display:flex; align-items:center; gap:11px; margin:0 0 21px; font-size:15px; font-weight:650; letter-spacing:-.01em; }
+    .section-title svg { width:18px; height:18px; color:#627a66; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:19px 16px; }
+    .field { min-width:0; }
+    .field.full { grid-column:1 / -1; }
+    label { display:block; margin-bottom:8px; color:#414740; font-size:12px; font-weight:600; }
+    .optional { color:#939990; font-weight:400; }
+    input, select {
+      width:100%; height:47px; border:1px solid #dfe3dc; border-radius:var(--radius); background:#fff; color:var(--ink);
+      padding:0 13px; font:inherit; font-size:13px; outline:none; transition:border-color .16s, box-shadow .16s;
+    }
+    input::placeholder { color:#a5aaa3; }
+    input:focus, select:focus { border-color:var(--focus); box-shadow:0 0 0 3px rgba(138,171,134,.16); }
+    input[aria-invalid="true"], select[aria-invalid="true"] { border-color:#b64a3d; }
+    .field-hint { margin:7px 0 0; color:#8a9088; font-size:11px; }
+    .checkbox-row { display:flex; align-items:flex-start; gap:10px; margin:23px 0 28px; }
+    .checkbox-row input { appearance:none; flex:none; width:16px; height:16px; margin:1px 0 0; padding:0; border:1px solid #cbd1c9; border-radius:3px; cursor:pointer; }
+    .checkbox-row input:checked { border-color:var(--green); background:var(--green); }
+    .checkbox-row input:checked::after { content:""; display:block; width:8px; height:4px; margin:4px 0 0 3px; border:solid #fff; border-width:0 0 1.5px 1.5px; transform:rotate(-45deg); }
+    .checkbox-row input:focus-visible { outline:3px solid rgba(138,171,134,.3); }
+    .checkbox-row label { margin:0; color:#596057; font-size:12px; line-height:1.55; font-weight:450; cursor:pointer; }
+    .actions { display:flex; align-items:center; gap:22px; }
+    .button { height:50px; min-width:190px; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; gap:12px; border:0; border-radius:var(--radius); background:var(--green); color:white; text-decoration:none; font:inherit; font-size:13px; font-weight:650; cursor:pointer; transition:background .15s, transform .15s; }
+    .button:hover { background:var(--green-dark); }
+    .button:active { transform:translateY(1px); }
+    .button svg { width:16px; height:16px; }
+    .back { color:#6c756b; text-decoration:none; font-size:12px; }
+    .back:hover { color:var(--green); text-decoration:underline; }
+    .summary { padding:27px 27px 23px; background:var(--paper); border:1px solid #ebede8; border-radius:6px; box-shadow:0 8px 30px rgba(30,42,31,.035); }
+    .summary-heading { display:flex; align-items:center; justify-content:space-between; padding-bottom:19px; border-bottom:1px solid var(--line); }
+    .summary-heading h2 { margin:0; font-family:Georgia,serif; font-size:21px; font-weight:400; letter-spacing:-.02em; }
+    .edit { color:#668069; font-size:11px; text-decoration:none; }
+    .edit:hover { text-decoration:underline; }
+    .product { display:flex; align-items:center; gap:14px; padding:21px 0; border-bottom:1px solid var(--line); }
+    .product-art { width:66px; height:74px; flex:none; display:grid; place-items:center; background:#f0f1eb; border-radius:3px; }
+    .product-art svg { width:43px; height:55px; }
+    .product-copy { min-width:0; flex:1; }
+    .product-name { margin:0 0 5px; font-family:Georgia,serif; font-size:15px; }
+    .product-meta { margin:0; color:#8a9088; font-size:11px; }
+    .product-price { align-self:flex-start; color:#394139; font-size:12px; }
+    .discount { display:flex; margin:19px 0 21px; }
+    .discount input { height:41px; border-radius:4px 0 0 4px; font-size:12px; }
+    .discount button { flex:none; padding:0 14px; border:1px solid #dfe3dc; border-left:0; border-radius:0 4px 4px 0; background:#f8f9f6; color:#52644f; font-size:11px; font-weight:650; cursor:pointer; }
+    .discount button:hover { background:var(--sage); }
+    .totals { display:grid; gap:12px; color:#747b73; font-size:12px; }
+    .total-row { display:flex; justify-content:space-between; gap:12px; }
+    .total-row strong { color:#343a34; font-weight:550; }
+    .total-row.grand { margin-top:7px; padding-top:17px; border-top:1px solid var(--line); align-items:baseline; color:var(--ink); }
+    .grand strong { font-size:20px; font-weight:600; letter-spacing:-.03em; }
+    .tax-note { margin:8px 0 0; color:#9a9f98; text-align:right; font-size:10px; }
+    .reassurance { display:flex; align-items:center; gap:9px; margin:19px 0 0; padding-top:17px; border-top:1px solid var(--line); color:#7d857b; font-size:10px; line-height:1.45; }
+    .reassurance svg { flex:none; width:17px; height:17px; color:#789078; }
+    .footer-note { margin:34px 0 0; color:#a2a69f; font-size:10px; }
+    .toast { position:fixed; right:24px; bottom:24px; max-width:calc(100vw - 48px); padding:14px 18px; border-radius:4px; background:#244b3b; color:white; font-size:13px; box-shadow:0 8px 24px #14281e33; opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .2s, transform .2s; }
+    .toast.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:850px) { .layout { gap:40px; grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr); } main { padding-top:42px; } }
+    @media (max-width:700px) {
+      .topbar { height:64px; padding:0 22px; }
+      main { padding:34px 22px 52px; }
+      .layout { display:flex; flex-direction:column; gap:36px; }
+      .form-column, .summary-column { width:100%; }
+      .summary { max-width:625px; }
+      .steps { margin-bottom:30px; }
+      .step-line { width:min(8vw,42px); }
+    }
+    @media (max-width:430px) {
+      .secure { font-size:0; gap:0; }
+      .secure svg { width:18px; height:18px; }
+      .fields { gap:17px 11px; }
+      .fields input, .fields select { padding:0 10px; font-size:12px; }
+      .step { gap:6px; font-size:10px; }
+      .step-number { width:20px; height:20px; }
+      .step-line { width:13px; }
+      .actions { gap:16px; }
+      .button { min-width:0; flex:1; padding:0 14px; }
+      .summary { padding:22px 19px 20px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Forma home">for<span>ma</span></a>
+    <div class="secure" aria-label="Secure checkout">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Secure checkout
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="form-column" aria-labelledby="page-title">
+        <p class="eyebrow">Almost yours</p>
+        <h1 id="page-title">Where should we<br>send your order?</h1>
+        <p class="intro">Add your delivery details and we’ll take care of the rest.</p>
+        <nav class="steps" aria-label="Checkout progress">
+          <span class="step"><span class="step-number">✓</span> Bag</span>
+          <span class="step-line" aria-hidden="true"></span>
+          <span class="step active" aria-current="step"><span class="step-number">2</span> Delivery</span>
+          <span class="step-line" aria-hidden="true"></span>
+          <span class="step"><span class="step-number">3</span> Payment</span>
+        </nav>
+        <form id="address-form" novalidate>
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            Contact &amp; address
+          </h2>
+          <div class="fields">
+            <div class="field"><label for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" placeholder="e.g. Alex" required></div>
+            <div class="field"><label for="last-name">Last name</label><input id="last-name" name="lastName" autocomplete="family-name" placeholder="e.g. Morgan" required></div>
+            <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="field full"><label for="address">Street address</label><input id="address" name="address" autocomplete="address-line1" placeholder="House number and street name" required></div>
+            <div class="field full"><label for="address2">Apartment, suite, etc. <span class="optional">(optional)</span></label><input id="address2" name="address2" autocomplete="address-line2" placeholder="Unit, floor, building"></div>
+            <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city" required></div>
+            <div class="field"><label for="region">State / Province</label><input id="region" name="region" autocomplete="address-level1" placeholder="State or province" required></div>
+            <div class="field"><label for="postal">ZIP / Postal code</label><input id="postal" name="postal" autocomplete="postal-code" placeholder="Postal code" required></div>
+            <div class="field"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name" required><option value="" selected disabled>Select country</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>Japan</option><option>United Kingdom</option><option>United States</option><option>Other</option></select></div>
+            <div class="field full"><label for="phone">Phone number <span class="optional">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For delivery updates"></div>
+          </div>
+          <div class="checkbox-row"><input type="checkbox" id="save-address" name="saveAddress"><label for="save-address">Save this address for next time</label></div>
+          <div class="actions">
+            <button class="button" type="submit">Continue to payment <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <a class="back" href="#order-summary">Return to bag</a>
+          </div>
+        </form>
+        <p class="footer-note">Your information is protected with secure encryption.</p>
+      </section>
+      <aside class="summary-column" id="order-summary" aria-labelledby="summary-title">
+        <div class="summary">
+          <div class="summary-heading"><h2 id="summary-title">Your order</h2><a href="#order-summary" class="edit">Edit bag</a></div>
+          <div class="product">
+            <div class="product-art" aria-hidden="true">
+              <svg viewBox="0 0 60 75" fill="none"><path d="M19 13 30 9l11 4 8 8-7 6-3-4v36H21V23l-3 4-7-6 8-8Z" fill="#d3d2c4" stroke="#959788" stroke-width="1.3" stroke-linejoin="round"/><path d="m19 13 5 11 6-3 6 3 5-11M30 21v38" stroke="#a1a18f" stroke-width="1.1"/><path d="M25 24h10" stroke="#a1a18f" stroke-width="1"/></svg>
+            </div>
+            <div class="product-copy"><p class="product-name">Everyday linen shirt</p><p class="product-meta">Natural · Size M · Qty 1</p></div>
+            <span class="product-price">$68.00</span>
+          </div>
+          <div class="discount"><label for="promo" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Discount code</label><input id="promo" placeholder="Discount code" aria-label="Discount code"><button type="button" id="apply-code">Apply</button></div>
+          <div class="totals" aria-live="polite">
+            <div class="total-row"><span>Subtotal</span><strong id="subtotal">$68.00</strong></div>
+            <div class="total-row"><span>Shipping</span><strong id="shipping">Calculated next</strong></div>
+            <div class="total-row grand"><span>Total</span><strong id="total">$68.00 USD</strong></div>
+          </div>
+          <p class="tax-note">Taxes calculated at the next step</p>
+          <div class="reassurance"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Thoughtfully made. Carefully delivered.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const form = document.getElementById('address-form');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showMessage(message) {
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const required = [...form.querySelectorAll('[required]')];
+      let firstInvalid = null;
+      required.forEach((field) => {
+        const valid = field.checkValidity();
+        field.setAttribute('aria-invalid', String(!valid));
+        if (!valid && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) {
+        showMessage('Please complete the required address fields.');
+        firstInvalid.focus();
+        return;
+      }
+      showMessage('Address saved. You’re ready for payment.');
+    });
+    form.addEventListener('input', (event) => {
+      if (event.target.matches('[required]')) event.target.removeAttribute('aria-invalid');
+    });
+    document.getElementById('apply-code').addEventListener('click', () => {
+      const code = document.getElementById('promo').value.trim();
+      showMessage(code ? 'That code couldn’t be applied. Check it and try again.' : 'Enter a discount code to apply it.');
+    });
+  </script>
+</body>
+</html>

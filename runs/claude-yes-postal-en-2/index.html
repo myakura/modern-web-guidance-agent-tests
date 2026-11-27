@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping address</title>
+<style>
+  :root { color-scheme: light dark; --accent: #0b57d0; --error: #d93025; }
+  * { box-sizing: border-box; }
+  body {
+    font: 1rem/1.5 system-ui, sans-serif;
+    margin: 0; padding: 1rem;
+    display: grid; justify-items: center;
+  }
+  main { width: 100%; max-width: 32rem; }
+  h1 { font-size: 1.5rem; margin-block: 1rem; }
+  .group { margin-block-end: 1.5rem; }
+  label { display: block; font-weight: 600; margin-block-end: 0.25rem; }
+  .opt { font-weight: 400; opacity: 0.75; }
+  .hint { font-size: 0.875rem; opacity: 0.8; margin-block-start: 0.25rem; }
+  input, select, textarea {
+    width: 100%; font: inherit; min-height: 48px; padding: 0.75rem;
+    border: 1px solid #767676; border-radius: 6px;
+    background: Canvas; color: CanvasText;
+  }
+  textarea { min-height: 6rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .row { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 30rem) { .row { grid-template-columns: 1fr; } }
+
+  .error-msg { display: none; color: var(--error); font-size: 0.875rem; margin-block-start: 0.25rem; }
+  :is(input, select, textarea):user-invalid { border: 2px solid var(--error); }
+  :is(input, select, textarea):user-invalid ~ .error-msg { display: block; }
+
+  button[type=submit] {
+    font: inherit; font-weight: 600; min-height: 48px; padding: 0.75rem 1.5rem;
+    border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer;
+    width: 100%;
+  }
+  button[disabled] { opacity: 0.6; cursor: progress; }
+  #result { margin-block-start: 1.5rem; padding: 1rem; border: 2px solid #188038; border-radius: 6px; }
+  #result[hidden] { display: none; }
+  #result pre { white-space: pre-wrap; font: inherit; margin: 0.5rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shipping address</h1>
+  <form id="shipping" action="/save-address" method="post">
+    <p class="hint">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+    <div class="group">
+      <label for="name">Full name <span aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="shipping name" maxlength="100" required aria-describedby="name-error">
+      <div id="name-error" class="error-msg"><span aria-hidden="true">⚠</span> Enter the recipient's full name.</div>
+    </div>
+
+    <div class="group">
+      <label for="country">Country or region <span aria-hidden="true">*</span></label>
+      <select id="country" name="country" autocomplete="shipping country" required aria-describedby="country-error">
+        <option value="">Select a country</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="GB">United Kingdom</option>
+        <option value="AU">Australia</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+        <option value="JP">Japan</option>
+        <option value="IN">India</option>
+        <option value="BR">Brazil</option>
+        <option value="MX">Mexico</option>
+        <option value="ZA">South Africa</option>
+        <option value="OTHER">Other</option>
+      </select>
+      <div id="country-error" class="error-msg"><span aria-hidden="true">⚠</span> Choose a country or region.</div>
+    </div>
+
+    <div class="group">
+      <label for="address-line1">Address line 1 <span aria-hidden="true">*</span></label>
+      <input id="address-line1" name="address_line1" type="text" autocomplete="shipping address-line1" maxlength="150" required aria-describedby="address-error">
+      <div id="address-error" class="error-msg"><span aria-hidden="true">⚠</span> Enter your street address.</div>
+    </div>
+
+    <div class="group">
+      <label for="address-line2">Address line 2 <span class="opt">(optional)</span></label>
+      <input id="address-line2" name="address_line2" type="text" autocomplete="shipping address-line2" maxlength="150" aria-describedby="line2-hint">
+      <div id="line2-hint" class="hint">Apartment, suite, unit, building, floor, etc.</div>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label for="city">City <span aria-hidden="true">*</span></label>
+        <input id="city" name="city" type="text" autocomplete="shipping address-level2" maxlength="100" required aria-describedby="city-error">
+        <div id="city-error" class="error-msg"><span aria-hidden="true">⚠</span> Enter your city.</div>
+      </div>
+      <div class="group">
+        <label for="region">State / province / region <span class="opt">(optional)</span></label>
+        <input id="region" name="region" type="text" autocomplete="shipping address-level1" maxlength="100">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label for="postal-code">ZIP / postal code <span class="opt">(optional)</span></label>
+        <input id="postal-code" name="postal_code" type="text" autocomplete="shipping postal-code" maxlength="20" autocapitalize="characters">
+      </div>
+      <div class="group">
+        <label for="phone">Phone <span class="opt">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="shipping tel" maxlength="30" aria-describedby="phone-hint phone-error">
+        <div id="phone-hint" class="hint">For delivery updates.</div>
+        <div id="phone-error" class="error-msg"><span aria-hidden="true">⚠</span> Use digits, spaces, and + - ( ) only.</div>
+      </div>
+    </div>
+
+    <button type="submit" id="submit">Proceed to Payment</button>
+  </form>
+
+  <section id="result" role="status" tabindex="-1" hidden aria-live="polite"></section>
+</main>
+
+<style>
+  .visually-hidden {
+    position: absolute; clip-path: inset(50%); overflow: hidden;
+    width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('shipping');
+  const result = document.getElementById('result');
+  const fields = 'input, select, textarea';
+
+  // Phone: optional, but must look like a phone number if provided.
+  const phone = document.getElementById('phone');
+  phone.pattern = '[0-9+\\-() .]{5,30}';
+
+  // Mirror the visual :user-invalid state into aria-invalid so screen readers
+  // hear errors only after interaction, same as sighted users see them.
+  const syncAria = (el) => {
+    if (!el.matches?.(fields)) return;
+    if (el.matches(':user-invalid')) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  };
+  form.addEventListener('blur', (e) => syncAria(e.target), true);
+  form.addEventListener('change', (e) => syncAria(e.target));
+  form.addEventListener('input', (e) => {
+    if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+  });
+  // Fires for each invalid control when submit is attempted.
+  form.addEventListener('invalid', (e) => {
+    // :user-invalid is applied after the submit attempt; check on next frame.
+    requestAnimationFrame(() => syncAria(e.target));
+  }, true);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // demo: no backend; real use should POST and validate server-side
+    const btn = document.getElementById('submit');
+    btn.disabled = true; // prevent double submission after a valid submit
+
+    const data = Object.fromEntries(new FormData(form));
+    const countryName = form.country.selectedOptions[0].textContent;
+    const lines = [
+      data.name,
+      data.address_line1,
+      data.address_line2,
+      [data.city, data.region, data.postal_code].filter(Boolean).join(', '),
+      countryName,
+      data.phone && `Phone: ${data.phone}`,
+    ].filter(Boolean);
+
+    result.replaceChildren();
+    const h = document.createElement('strong');
+    h.textContent = 'Shipping to:';
+    const pre = document.createElement('pre');
+    pre.textContent = lines.join('\n'); // textContent avoids XSS
+    result.append(h, pre);
+    result.hidden = false;
+    result.focus();
+
+    btn.disabled = false; // re-enable since this demo does not navigate away
+  });
+</script>
+</body>
+</html>

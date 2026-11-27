@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Shipping address · Northline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202821;
+      --muted: #727970;
+      --line: #dedfd8;
+      --paper: #fff;
+      --canvas: #f6f5f1;
+      --green: #315a42;
+      --green-dark: #244532;
+      --soft-green: #edf2ec;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--canvas); color: var(--ink); }
+    a { color: inherit; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 6vw, 88px); background: var(--paper); border-bottom: 1px solid #ecece7; }
+    .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: Georgia, "Times New Roman", serif; font-size: 23px; letter-spacing: -.7px; font-weight: 700; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; background: var(--green); color: white; border-radius: 50% 50% 50% 4px; font: 700 14px/1 Georgia, serif; transform: rotate(-8deg); }
+    .secure { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+    .secure svg { color: var(--green); }
+    main { width: min(1120px, calc(100% - 40px)); margin: 40px auto 72px; }
+    .progress { display: flex; align-items: center; gap: 11px; margin: 0 0 34px; color: #9a9e96; font-size: 12px; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; }
+    .progress .current { color: var(--green); }
+    .step { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .step-num { width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 10px; }
+    .step.done .step-num { border-color: var(--green); background: var(--green); color: white; }
+    .step-line { height: 1px; width: 44px; background: #d8d9d2; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 68px; align-items: start; }
+    h1 { margin: 0 0 9px; font: 500 clamp(31px, 4vw, 42px)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -1.1px; }
+    .intro { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .form-card { margin-top: 26px; padding: 30px; background: var(--paper); border: 1px solid #e9e9e3; border-radius: 10px; box-shadow: 0 8px 28px rgb(32 40 33 / 4%); }
+    .form-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 23px; }
+    .form-heading h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    .required-note { color: var(--muted); font-size: 11px; }
+    .required-note b { color: #aa6e45; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; color: #424941; }
+    .optional { color: #92978f; font-weight: 400; }
+    input, textarea, select { width: 100%; min-height: 48px; border: 1px solid #d9dbd4; border-radius: 5px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; padding: 0 13px; transition: border-color .15s ease, box-shadow .15s ease; }
+    textarea { min-height: 80px; resize: vertical; padding-top: 12px; line-height: 1.5; }
+    input::placeholder, textarea::placeholder { color: #a4a9a1; }
+    input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(49 90 66 / 18%); outline-offset: 1px; border-color: var(--green); }
+    input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: #b94d42; }
+    .field-hint { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 21px; }
+    .checkbox-row input { flex: 0 0 17px; width: 17px; min-height: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--green); }
+    .checkbox-row label { margin: 0; color: #575e56; font-size: 12px; font-weight: 450; line-height: 1.55; cursor: pointer; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 27px; padding-top: 22px; border-top: 1px solid #eeefe9; }
+    .back { color: var(--green); font-size: 12px; font-weight: 650; text-decoration: none; }
+    .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .submit { display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-height: 49px; padding: 0 20px; border: 0; border-radius: 5px; background: var(--green); color: white; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+    .submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .submit:focus-visible, .back:focus-visible { outline: 3px solid #71917c; outline-offset: 3px; }
+    .summary { padding: 25px 24px 22px; background: #f0f1eb; border: 1px solid #e6e7df; border-radius: 9px; }
+    .summary-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .summary-title h2 { margin: 0; font: 500 20px/1.2 Georgia, "Times New Roman", serif; }
+    .edit-link { color: var(--green); font-size: 11px; font-weight: 650; text-decoration: none; }
+    .product { display: grid; grid-template-columns: 68px 1fr auto; gap: 13px; align-items: center; }
+    .product-art { position: relative; width: 68px; height: 76px; display: grid; place-items: center; overflow: hidden; background: #e1e4dc; border-radius: 4px; }
+    .jar { position: relative; width: 36px; height: 47px; border-radius: 8px 8px 10px 10px; background: linear-gradient(90deg, #c1c7b8, #edf0e7 45%, #c4c9bd); box-shadow: 3px 5px 9px rgb(49 58 48 / 15%); }
+    .jar::before { content: ""; position: absolute; top: -6px; left: 8px; width: 20px; height: 8px; background: #6d786b; border-radius: 3px 3px 1px 1px; }
+    .jar::after { content: "N"; position: absolute; inset: 16px 0 auto; text-align: center; color: #60705e; font: 15px Georgia, serif; }
+    .product-name { margin: 0 0 5px; font-size: 12px; font-weight: 650; line-height: 1.4; }
+    .product-meta { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .price { align-self: start; padding-top: 2px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .divider { height: 1px; margin: 20px 0 15px; background: #dcdfd6; }
+    .totals { display: grid; gap: 11px; }
+    .total-line { display: flex; justify-content: space-between; gap: 12px; color: #656c63; font-size: 12px; }
+    .total-line strong { color: var(--ink); font-weight: 550; }
+    .total-line .free { color: var(--green); font-weight: 650; }
+    .grand { margin-top: 3px; padding-top: 14px; border-top: 1px solid #dcdfd6; color: var(--ink); font-size: 14px; font-weight: 650; }
+    .grand strong { font-size: 16px; font-weight: 650; }
+    .delivery-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; padding: 13px 12px; background: rgb(255 255 255 / 56%); border-radius: 5px; color: #606b60; font-size: 11px; line-height: 1.55; }
+    .delivery-note svg { flex: none; margin-top: 1px; color: var(--green); }
+    .help { margin: 20px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+    .help a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .help a:hover { text-decoration: underline; }
+    footer { padding: 20px; color: #969b93; text-align: center; font-size: 10px; }
+    @media (max-width: 800px) {
+      main { margin-top: 30px; }
+      .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+      .form-card { padding: 24px 20px; }
+      .summary { padding: 21px 18px; }
+    }
+    @media (max-width: 650px) {
+      .topbar { height: 64px; padding-inline: 20px; }
+      main { width: min(100% - 32px, 500px); margin: 25px auto 44px; }
+      .progress { gap: 7px; margin-bottom: 27px; font-size: 9px; }
+      .step { gap: 5px; }
+      .step-num { width: 20px; height: 20px; font-size: 9px; }
+      .step-line { width: 20px; }
+      .layout { grid-template-columns: 1fr; gap: 22px; }
+      .summary { grid-row: 1; }
+      .summary-title { margin-bottom: 15px; }
+      .summary .divider { margin-block: 15px 12px; }
+      .product-art { width: 58px; height: 64px; }
+      .jar { transform: scale(.85); }
+      .delivery-note { margin-top: 16px; }
+      .form-card { margin-top: 21px; }
+    }
+    @media (max-width: 420px) {
+      .secure { font-size: 0; gap: 0; }
+      .secure svg { width: 18px; height: 18px; }
+      .fields { grid-template-columns: 1fr; gap: 15px; }
+      .field.full { grid-column: auto; }
+      .form-card { padding: 22px 17px; }
+      .form-footer { align-items: stretch; flex-direction: column-reverse; }
+      .back { padding: 8px 0; text-align: center; }
+      .submit { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Northline home"><span class="brand-mark" aria-hidden="true">n</span>northline</a>
+    <div class="secure">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 10V7a6 6 0 0 1 12 0v3m-13 0h14v11H5V10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      Secure checkout
+    </div>
+  </header>
+
+  <main>
+    <nav class="progress" aria-label="Checkout progress">
+      <span class="step done"><span class="step-num" aria-hidden="true">✓</span> Cart</span>
+      <span class="step-line" aria-hidden="true"></span>
+      <span class="step current" aria-current="step"><span class="step-num" aria-hidden="true">2</span> Shipping</span>
+      <span class="step-line" aria-hidden="true"></span>
+      <span class="step"><span class="step-num" aria-hidden="true">3</span> Payment</span>
+    </nav>
+
+    <div class="layout">
+      <section class="checkout" aria-labelledby="page-title">
+        <h1 id="page-title">Where should we<br class="desktop-break"> send your order?</h1>
+        <p class="intro">Add your shipping details and we’ll take care of the rest.</p>
+
+        <form class="form-card" action="#" method="get">
+          <div class="form-heading">
+            <h2>Contact &amp; address</h2>
+            <span class="required-note"><b>*</b> Required fields</span>
+          </div>
+          <div class="fields">
+            <div class="field full">
+              <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number <span class="optional">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For delivery updates" maxlength="30">
+            </div>
+            <div class="field full">
+              <label for="country">Country or region <span aria-hidden="true">*</span></label>
+              <select id="country" name="country" autocomplete="country-name" required>
+                <option value="" selected disabled>Select a country or region</option>
+                <option>Australia</option><option>Canada</option><option>France</option><option>Germany</option>
+                <option>Japan</option><option>New Zealand</option><option>United Kingdom</option><option>United States</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="address">Street address <span aria-hidden="true">*</span></label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="Street, building, apartment, suite, etc." maxlength="300" required></textarea>
+              <span class="field-hint">Include apartment or unit number if applicable.</span>
+            </div>
+            <div class="field">
+              <label for="city">City or locality <span aria-hidden="true">*</span></label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="City" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="region">State, province, or region <span class="optional">(optional)</span></label>
+              <input id="region" name="region" type="text" autocomplete="address-level1" placeholder="State or region" maxlength="100">
+            </div>
+            <div class="field full">
+              <label for="postal-code">Postal code <span class="optional">(optional)</span></label>
+              <input id="postal-code" name="postal-code" type="text" autocomplete="postal-code" placeholder="Postal or ZIP code" maxlength="20" autocapitalize="characters">
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <input id="save-address" name="save-address" type="checkbox" value="yes">
+            <label for="save-address">Save this address for next time</label>
+          </div>
+          <div class="form-footer">
+            <a class="back" href="#">← &nbsp;Return to cart</a>
+            <button class="submit" type="submit">Continue to payment
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside aria-labelledby="summary-heading">
+        <div class="summary">
+          <div class="summary-title">
+            <h2 id="summary-heading">Your order</h2>
+            <a href="#" class="edit-link">Edit cart</a>
+          </div>
+          <div class="product">
+            <div class="product-art" aria-hidden="true"><span class="jar"></span></div>
+            <div><p class="product-name">Botanical Hand Wash</p><p class="product-meta">Cedar &amp; sage · 300 ml<br>Qty 1</p></div>
+            <span class="price">$24.00</span>
+          </div>
+          <div class="divider"></div>
+          <div class="totals">
+            <div class="total-line"><span>Subtotal</span><strong>$24.00</strong></div>
+            <div class="total-line"><span>Shipping</span><strong class="free">Free</strong></div>
+            <div class="total-line"><span>Estimated tax</span><strong>$1.92</strong></div>
+            <div class="total-line grand"><span>Total</span><strong>$25.92</strong></div>
+          </div>
+          <div class="delivery-note">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="19" r="1.5" fill="currentColor"/><circle cx="17.5" cy="19" r="1.5" fill="currentColor"/></svg>
+            <span>Complimentary delivery on every order. Usually arrives in 3–5 business days.</span>
+          </div>
+        </div>
+        <p class="help">Need a hand? <a href="mailto:hello@northline.example">Contact our team</a></p>
+      </aside>
+    </div>
+  </main>
+  <footer>© 2025 Northline · Thoughtful essentials, delivered.</footer>
+</body>
+</html>

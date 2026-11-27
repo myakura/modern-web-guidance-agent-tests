@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Shipping address — Northline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20251f;
+      --muted: #747971;
+      --line: #dcded7;
+      --paper: #fff;
+      --canvas: #f5f4f0;
+      --green: #315b45;
+      --green-dark: #244735;
+      --soft-green: #e9eee8;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+
+    .site-header {
+      height: 76px;
+      padding-inline: clamp(20px, 5vw, 76px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(32, 37, 31, .1);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+    }
+    .brand-mark { width: 26px; height: 26px; color: var(--green); }
+    .secure-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .78rem; }
+    .secure-note svg { width: 15px; height: 15px; }
+
+    main { width: min(1100px, calc(100% - 40px)); margin: 54px auto 80px; }
+    .steps { display: flex; align-items: center; gap: 13px; margin: 0 0 26px; padding: 0; list-style: none; color: #969a92; font-size: .76rem; }
+    .steps li { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .steps li[aria-current="step"] { color: var(--green); font-weight: 650; }
+    .step-number { display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid currentColor; border-radius: 50%; font-size: .69rem; }
+    .step-rule { width: clamp(18px, 5vw, 56px); height: 1px; background: #d5d7d0; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(36px, 7vw, 86px); align-items: start; }
+    .form-panel { max-width: 650px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.25rem, 4vw, 3.15rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+    .intro { margin: 12px 0 30px; color: var(--muted); font-size: .91rem; }
+
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 17px; padding: 0; font-size: .85rem; font-weight: 700; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+    .field { min-width: 0; }
+    .span-2 { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; color: #414740; font-size: .75rem; font-weight: 600; }
+    .optional { color: #8a8e87; font-weight: 400; }
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #d6d9d2;
+      border-radius: 5px;
+      outline: none;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1rem;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    input::placeholder, textarea::placeholder { color: #a1a59e; }
+    textarea { min-height: 82px; resize: vertical; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(49, 91, 69, .14);
+    }
+    input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: #b55343; }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: .72rem; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 21px; color: #535950; font-size: .79rem; }
+    .check-row input { flex: 0 0 17px; width: 17px; min-height: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--green); }
+    .check-row label { margin: 0; font-size: inherit; font-weight: 400; line-height: 1.45; }
+
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: #5e655d; font-size: .8rem; text-decoration: none; }
+    .back-link:hover { color: var(--green); }
+    .continue-button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 21px; border: 0; border-radius: 4px; background: var(--green); color: white; font-size: .8rem; font-weight: 650; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+    .continue-button:hover { background: var(--green-dark); }
+    .continue-button:active { transform: translateY(1px); }
+    .continue-button:focus-visible, .back-link:focus-visible { outline: 3px solid #76917f; outline-offset: 3px; }
+    .continue-button svg, .back-link svg { width: 16px; height: 16px; }
+    .form-status { min-height: 1.4em; margin: 12px 0 0; color: var(--green); font-size: .82rem; }
+
+    .summary { position: sticky; top: 24px; padding: 23px; border: 1px solid #e1e2dc; border-radius: 7px; background: rgba(255,255,255,.67); }
+    .summary h2 { margin: 0 0 20px; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+    .item { display: grid; grid-template-columns: 66px 1fr auto; gap: 12px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #e6e7e1; }
+    .item-art { display: grid; place-items: center; width: 66px; height: 76px; border-radius: 4px; background: #e7e9e1; color: #596b57; }
+    .item-art svg { width: 38px; height: 38px; }
+    .item-name { margin: 0; font-family: var(--serif); font-size: .93rem; }
+    .item-detail { margin: 4px 0 0; color: var(--muted); font-size: .69rem; }
+    .item-price { align-self: start; margin-top: 2px; font-size: .76rem; }
+    .totals { display: grid; gap: 11px; padding-top: 17px; color: #646a62; font-size: .77rem; }
+    .total-line { display: flex; justify-content: space-between; gap: 10px; }
+    .total-line strong { color: var(--ink); font-weight: 600; }
+    .total-final { margin-top: 4px; padding-top: 14px; border-top: 1px solid #e6e7e1; color: var(--ink); font-size: .86rem; }
+    .shipping-note { display: flex; gap: 9px; margin-top: 21px; padding: 12px; border-radius: 4px; background: var(--soft-green); color: #506253; font-size: .7rem; line-height: 1.45; }
+    .shipping-note svg { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 1px; }
+    .fine-print { margin: 18px 0 0; color: #858a82; font-size: .67rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .site-header { height: 64px; }
+      main { margin-top: 34px; }
+      .layout { grid-template-columns: 1fr; gap: 35px; }
+      .form-panel { max-width: none; }
+      .summary { position: static; grid-row: 2; }
+    }
+    @media (max-width: 480px) {
+      main { width: min(100% - 32px, 560px); margin-top: 27px; }
+      .secure-note { font-size: 0; gap: 0; }
+      .secure-note svg { width: 18px; height: 18px; }
+      .steps { gap: 8px; margin-bottom: 21px; font-size: .67rem; }
+      .steps li { gap: 6px; }
+      .step-number { width: 21px; height: 21px; }
+      .step-rule { width: 13px; }
+      .intro { margin-bottom: 25px; }
+      .fields { grid-template-columns: 1fr; gap: 14px; }
+      .span-2 { grid-column: auto; }
+      .form-footer { align-items: stretch; flex-direction: column-reverse; }
+      .continue-button { width: 100%; }
+      .back-link { justify-content: center; min-height: 42px; }
+      .summary { padding: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Northline home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25V7h4l14 12V7h4v18h-4L9 13v12H5Z" fill="currentColor"/><path d="M5 28h22" stroke="currentColor" stroke-width="1.5"/></svg>
+      NORTHLINE
+    </a>
+    <div class="secure-note">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Secure checkout
+    </div>
+  </header>
+
+  <main>
+    <nav aria-label="Checkout progress">
+      <ol class="steps">
+        <li aria-current="step"><span class="step-number">1</span> Shipping</li>
+        <li class="step-rule" aria-hidden="true"></li>
+        <li><span class="step-number">2</span> Delivery</li>
+        <li class="step-rule" aria-hidden="true"></li>
+        <li><span class="step-number">3</span> Payment</li>
+      </ol>
+    </nav>
+
+    <div class="layout">
+      <section class="form-panel" aria-labelledby="page-title">
+        <p class="eyebrow">Your order, one step closer</p>
+        <h1 id="page-title">Where should we<br>send your order?</h1>
+        <p class="intro">Enter the address where you’d like your package delivered.</p>
+
+        <form id="shipping-form">
+          <fieldset>
+            <legend>Contact information</legend>
+            <div class="fields">
+              <div class="field span-2">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field span-2">
+                <label for="phone">Phone number <span class="optional">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For delivery updates">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top: 28px">
+            <legend>Shipping address</legend>
+            <div class="fields">
+              <div class="field span-2">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Name on the delivery" required>
+              </div>
+              <div class="field span-2">
+                <label for="country">Country or region</label>
+                <select id="country" name="country" autocomplete="country-name" required>
+                  <option value="" selected disabled>Select a country or region</option>
+                  <option>Australia</option><option>Canada</option><option>France</option><option>Germany</option>
+                  <option>Japan</option><option>United Kingdom</option><option>United States</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="address">Street address</label>
+                <textarea id="address" name="address" autocomplete="street-address" maxlength="300" placeholder="Street, building, and any other address details" required></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="address-extra">Apartment, suite, etc. <span class="optional">(optional)</span></label>
+                <input id="address-extra" name="address-extra" type="text" autocomplete="address-line2" placeholder="Unit, floor, building">
+              </div>
+              <div class="field">
+                <label for="city">City or town</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+              </div>
+              <div class="field">
+                <label for="region">State / province <span class="optional">(optional)</span></label>
+                <input id="region" name="region" type="text" autocomplete="address-level1">
+              </div>
+              <div class="field">
+                <label for="postal">Postal code <span class="optional">(optional)</span></label>
+                <input id="postal" name="postal" type="text" autocomplete="postal-code" inputmode="text" maxlength="20">
+              </div>
+            </div>
+            <div class="check-row">
+              <input id="save-address" name="save-address" type="checkbox">
+              <label for="save-address">Save this address for my next order</label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <a class="back-link" href="#" aria-label="Return to your bag">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 10H4.5m0 0 4.2-4.2M4.5 10l4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Return to bag
+            </a>
+            <button class="continue-button" type="submit">
+              Continue to delivery
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2m4.2 4.2-4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <div class="item">
+          <div class="item-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="m10 16 14-7 14 7v17l-14 7-14-7V16Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m10.5 16.5 13.5 7 13.5-7M24 24v15.5M17 12.5l14 7" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 10.8 34 18" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+          </div>
+          <div><p class="item-name">Everyday carry kit</p><p class="item-detail">Olive · Quantity 1</p></div>
+          <span class="item-price">$48.00</span>
+        </div>
+        <div class="totals">
+          <div class="total-line"><span>Subtotal</span><span>$48.00</span></div>
+          <div class="total-line"><span>Shipping</span><span>Calculated next</span></div>
+          <div class="total-line total-final"><strong>Estimated total</strong><strong>$48.00</strong></div>
+        </div>
+        <div class="shipping-note">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 5.5h9v8h-9zM11.5 8h3l3 3v2.5h-6V8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="6" cy="14.5" r="1.5" fill="white" stroke="currentColor" stroke-width="1.3"/><circle cx="14.5" cy="14.5" r="1.5" fill="white" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>Shipping options and delivery dates are shown on the next step.</span>
+        </div>
+        <p class="fine-print">Taxes calculated at the next step</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const shippingForm = document.querySelector('#shipping-form');
+    const formStatus = document.querySelector('#form-status');
+    shippingForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formStatus.textContent = 'Address details are ready for the next step.';
+    });
+  </script>
+</body>
+</html>

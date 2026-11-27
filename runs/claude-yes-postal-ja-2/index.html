@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配送先住所の入力</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 1rem;
+    }
+    main { max-width: 32rem; margin-inline: auto; }
+    h1 { font-size: 1.5rem; }
+    .field { margin-block-end: 1.5rem; }
+    label { display: block; font-weight: 600; margin-block-end: 0.25rem; }
+    .req { color: #d93025; font-size: 0.85em; margin-inline-start: 0.4em; }
+    .hint { display: block; color: #5f6368; font-size: 0.85rem; margin-block-end: 0.25rem; }
+    @media (prefers-color-scheme: dark) { .hint { color: #a0a4a8; } }
+    input, select {
+      font: inherit;
+      font-size: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.5rem 0.75rem;
+      box-sizing: border-box;
+      border: 1px solid #767676;
+      border-radius: 6px;
+    }
+    #postal-code { max-width: 10rem; }
+    input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+    .error-msg { display: none; color: #d93025; font-size: 0.875rem; margin-block-start: 0.25rem; }
+    input:user-invalid, select:user-invalid {
+      border-color: #d93025;
+      background-color: #fce8e6;
+      color: #202124;
+    }
+    input:user-invalid ~ .error-msg,
+    select:user-invalid ~ .error-msg,
+    .user-invalid-fallback ~ .error-msg { display: block; }
+    input:user-valid, select:user-valid { border-color: #188038; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 6px;
+      background: #0b57d0;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #result { margin-block-start: 1.5rem; padding: 1rem; border: 1px solid #188038; border-radius: 6px; }
+    #result[hidden] { display: none; }
+    #result dl { margin: 0; }
+    #result dt { font-weight: 600; }
+    #result dd { margin: 0 0 0.5rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>配送先住所の入力</h1>
+  <p><span class="req" style="margin:0">必須</span> の付いた項目は必ず入力してください。</p>
+
+  <form id="address-form" action="/save-address" method="POST">
+    <div class="field">
+      <label for="name">お名前<span class="req">必須</span></label>
+      <span class="hint" id="name-hint">姓と名の間にスペースを入れても入れなくても構いません。</span>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required
+             aria-describedby="name-hint" aria-errormessage="name-error">
+      <div class="error-msg" id="name-error"><span aria-hidden="true">❌</span> お名前を入力してください。</div>
+    </div>
+
+    <div class="field">
+      <label for="postal-code">郵便番号<span class="req">必須</span></label>
+      <span class="hint" id="postal-hint">7桁の数字（例：123-4567）。ハイフンは省略できます。</span>
+      <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code"
+             inputmode="numeric" maxlength="8" required pattern="\d{3}-?\d{4}"
+             aria-describedby="postal-hint" aria-errormessage="postal-error">
+      <div class="error-msg" id="postal-error"><span aria-hidden="true">❌</span> 郵便番号を7桁の数字で入力してください。</div>
+    </div>
+
+    <div class="field">
+      <label for="prefecture">都道府県<span class="req">必須</span></label>
+      <select id="prefecture" name="prefecture" autocomplete="address-level1" required aria-errormessage="prefecture-error">
+        <option value="">選択してください</option>
+        <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
+        <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
+        <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
+        <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
+        <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+        <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+        <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
+        <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
+        <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
+        <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+        <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
+        <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+      </select>
+      <div class="error-msg" id="prefecture-error"><span aria-hidden="true">❌</span> 都道府県を選択してください。</div>
+    </div>
+
+    <div class="field">
+      <label for="city">市区町村<span class="req">必須</span></label>
+      <span class="hint" id="city-hint">例：渋谷区</span>
+      <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100" required
+             aria-describedby="city-hint" aria-errormessage="city-error">
+      <div class="error-msg" id="city-error"><span aria-hidden="true">❌</span> 市区町村を入力してください。</div>
+    </div>
+
+    <div class="field">
+      <label for="address-line1">町名・番地<span class="req">必須</span></label>
+      <span class="hint" id="line1-hint">例：道玄坂1-2-3</span>
+      <input type="text" id="address-line1" name="address_line1" autocomplete="address-line1" maxlength="100" required
+             aria-describedby="line1-hint" aria-errormessage="line1-error">
+      <div class="error-msg" id="line1-error"><span aria-hidden="true">❌</span> 町名・番地を入力してください。</div>
+    </div>
+
+    <div class="field">
+      <label for="address-line2">建物名・部屋番号（任意）</label>
+      <span class="hint" id="line2-hint">例：○○ビル 301号室</span>
+      <input type="text" id="address-line2" name="address_line2" autocomplete="address-line2" maxlength="100"
+             aria-describedby="line2-hint">
+    </div>
+
+    <div class="field">
+      <label for="tel">電話番号<span class="req">必須</span></label>
+      <span class="hint" id="tel-hint">配送業者からの連絡に使用します。例：090-1234-5678</span>
+      <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="13" required
+             pattern="0\d{1,4}-?\d{1,4}-?\d{3,4}"
+             aria-describedby="tel-hint" aria-errormessage="tel-error">
+      <div class="error-msg" id="tel-error"><span aria-hidden="true">❌</span> 電話番号を正しい形式で入力してください。</div>
+    </div>
+
+    <button type="submit" id="submit-btn">この住所に届ける</button>
+  </form>
+
+  <section id="result" aria-live="polite" tabindex="-1" hidden>
+    <h2>入力内容</h2>
+    <dl id="result-list"></dl>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById('address-form');
+  const fields = 'input, select';
+
+  // 全角数字・全角ハイフン・全角スペースを半角に変換（郵便番号・電話番号）
+  const toHalfWidth = (s) => s
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/[－ー−‐―]/g, '-')
+    .replace(/[\s　]/g, '');
+  for (const id of ['postal-code', 'tel']) {
+    document.getElementById(id).addEventListener('change', (e) => {
+      e.target.value = toHalfWidth(e.target.value);
+    });
+  }
+
+  // 視覚状態(:user-invalid)とaria-invalidを同期
+  const syncAria = (el) => {
+    if (!el.matches?.(fields)) return;
+    if (el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback')) {
+      el.setAttribute('aria-invalid', 'true');
+    } else {
+      el.removeAttribute('aria-invalid');
+    }
+  };
+
+  // :user-invalid 非対応ブラウザ向けフォールバック
+  if (!CSS.supports('selector(:user-invalid)')) {
+    const touched = new WeakSet();
+    form.addEventListener('blur', (e) => {
+      if (!e.target.matches?.(fields)) return;
+      touched.add(e.target);
+      e.target.classList.toggle('user-invalid-fallback', !e.target.checkValidity());
+      syncAria(e.target);
+    }, true);
+    form.addEventListener('input', (e) => {
+      if (touched.has(e.target)) {
+        e.target.classList.toggle('user-invalid-fallback', !e.target.checkValidity());
+        syncAria(e.target);
+      }
+    });
+    form.addEventListener('invalid', (e) => {
+      touched.add(e.target);
+      e.target.classList.add('user-invalid-fallback');
+      syncAria(e.target);
+    }, true);
+  } else {
+    form.addEventListener('blur', (e) => syncAria(e.target), true);
+    form.addEventListener('input', (e) => {
+      if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+    });
+    // 送信失敗時もブラウザが :user-invalid を適用するので同期
+    form.addEventListener('invalid', (e) => setTimeout(() => syncAria(e.target)), true);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // デモ用：実際はサーバーへ送信（検証はサーバー側でも必ず行うこと）
+    const data = new FormData(form);
+    const labels = {
+      name: 'お名前', postal_code: '郵便番号', prefecture: '都道府県', city: '市区町村',
+      address_line1: '町名・番地', address_line2: '建物名・部屋番号', tel: '電話番号'
+    };
+    const list = document.getElementById('result-list');
+    list.replaceChildren();
+    for (const [key, label] of Object.entries(labels)) {
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = data.get(key) || '（未入力）';
+      list.append(dt, dd);
+    }
+    const result = document.getElementById('result');
+    result.hidden = false;
+    result.focus();
+  });
+</script>
+</body>
+</html>

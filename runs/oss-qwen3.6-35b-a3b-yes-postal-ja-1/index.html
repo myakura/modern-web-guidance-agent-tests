@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配送先住所入力</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      padding: 32px 28px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    fieldset {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px 16px 12px;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0 8px;
+      color: #3b82f6;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    label .required {
+      color: #e53e3e;
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row .field { flex: 1; }
+
+    .postal-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .postal-row .field { flex: 1; }
+
+    .postal-row button {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .postal-row button:hover { background: #2563eb; }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23666' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 28px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #2563eb; }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #555;
+    }
+
+    .btn-secondary:hover { background: #d1d5db; }
+
+    /* 送信完了モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 28px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    .modal h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: #3b82f6;
+    }
+
+    .modal pre {
+      text-align: left;
+      font-size: 0.82rem;
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 20px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .modal .btn { width: 100%; }
+
+    /* エラー表示 */
+    .error-msg {
+      color: #e53e3e;
+      font-size: 0.78rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: #e53e3e;
+    }
+
+    .field.has-error .error-msg { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>配送先住所入力</h1>
+
+  <form id="addressForm" novalidate>
+    <!-- 基本情報 -->
+    <fieldset>
+      <legend>基本情報</legend>
+
+      <div class="field">
+        <label for="name">お名前<span class="required">必須</span></label>
+        <input type="text" id="name" name="name" placeholder="例）山田 太郎" required>
+        <span class="error-msg">お名前を入力してください</span>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="tel">電話番号<span class="required">必須</span></label>
+          <input type="tel" id="tel" name="tel" placeholder="例）090-1234-5678" required>
+          <span class="error-msg">電話番号を入力してください</span>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input type="email" id="email" name="email" placeholder="例）taro@example.com">
+          <span class="error-msg">正しいメールアドレスを入力してください</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 配送先住所 -->
+    <fieldset>
+      <legend>配送先住所</legend>
+
+      <div class="postal-row">
+        <div class="field">
+          <label for="postal">郵便番号<span class="required">必須</span></label>
+          <input type="text" id="postal" name="postal" placeholder="例）100-0001" maxlength="8" required>
+          <span class="error-msg">郵便番号を入力してください</span>
+        </div>
+        <button type="button" id="searchBtn">検索</button>
+      </div>
+      <p class="hint">※ 郵便番号検索ボタンは、実際のAPI連携時は住所自動入力に切り替えてください。</p>
+
+      <div class="row" style="margin-top:16px;">
+        <div class="field">
+          <label for="prefecture">都道府県<span class="required">必須</span></label>
+          <select id="prefecture" name="prefecture" required>
+            <option value="">-- 選択 --</option>
+            <option value="1">北海道</option>
+            <option value="2">青森県</option>
+            <option value="3">岩手県</option>
+            <option value="4">宮城県</option>
+            <option value="5">秋田県</option>
+            <option value="6">山形県</option>
+            <option value="7">福島県</option>
+            <option value="8">茨城県</option>
+            <option value="9">栃木県</option>
+            <option value="10">群馬県</option>
+            <option value="11">埼玉県</option>
+            <option value="12">千葉県</option>
+            <option value="13">東京都</option>
+            <option value="14">神奈川県</option>
+            <option value="15">新潟県</option>
+            <option value="16">富山県</option>
+            <option value="17">石川県</option>
+            <option value="18">福井県</option>
+            <option value="19">山梨県</option>
+            <option value="20">長野県</option>
+            <option value="21">岐阜県</option>
+            <option value="22">静岡県</option>
+            <option value="23">愛知県</option>
+            <option value="24">三重県</option>
+            <option value="25">滋賀県</option>
+            <option value="26">京都府</option>
+            <option value="27">大阪府</option>
+            <option value="28">兵庫県</option>
+            <option value="29">奈良県</option>
+            <option value="30">和歌山県</option>
+            <option value="31">鳥取県</option>
+            <option value="32">島根県</option>
+            <option value="33">岡山県</option>
+            <option value="34">広島県</option>
+            <option value="35">山口県</option>
+            <option value="36">徳島県</option>
+            <option value="37">香川県</option>
+            <option value="38">愛媛県</option>
+            <option value="39">高知県</option>
+            <option value="40">福岡県</option>
+            <option value="41">佐賀県</option>
+            <option value="42">長崎県</option>
+            <option value="43">熊本県</option>
+            <option value="44">大分県</option>
+            <option value="45">宮崎県</option>
+            <option value="46">鹿児島県</option>
+            <option value="47">沖縄県</option>
+          </select>
+          <span class="error-msg">都道府県を選択してください</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address1">市区町村<span class="required">必須</span></label>
+        <input type="text" id="address1" name="address1" placeholder="例）千代田区" required>
+        <span class="error-msg">市区町村を入力してください</span>
+      </div>
+
+      <div class="field">
+        <label for="address2">番地・町名<span class="required">必須</span></label>
+        <input type="text" id="address2" name="address2" placeholder="例）千代田1-1" required>
+        <span class="error-msg">番地・町名を入力してください</span>
+      </div>
+
+      <div class="field">
+        <label for="building">建物名（任意）</label>
+        <input type="text" id="building" name="building" placeholder="例）OOビル 101号室">
+      </div>
+    </fieldset>
+
+    <!-- 配送オプション -->
+    <fieldset>
+      <legend>配送オプション</legend>
+
+      <div class="field">
+        <label for="deliveryDate">希望配送日</label>
+        <input type="text" id="deliveryDate" name="deliveryDate" placeholder="例）2026年11月10日">
+      </div>
+
+      <div class="field">
+        <label for="deliveryTime">希望時間帯</label>
+        <select id="deliveryTime" name="deliveryTime">
+          <option value="">-- 選択 --</option>
+          <option value="morning">午前中（9〜12時）</option>
+          <option value="afternoon">午後（12〜18時）</option>
+          <option value="evening">夜間（18〜21時）</option>
+          <option value="anytime">いつでもOK</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="instructions">配送指示（任意）</label>
+        <textarea id="instructions" name="instructions" placeholder="例）ポスト投函でお願いします。インターホン押しません。"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- ボタン -->
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="resetBtn">クリア</button>
+      <button type="submit" class="btn btn-primary">入力内容を送信</button>
+    </div>
+  </form>
+</div>
+
+<!-- 送信完了モーダル -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>送信が完了しました</h2>
+    <pre id="modalBody"></pre>
+    <button class="btn btn-primary" id="closeModal">閉じる</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("addressForm");
+  const modal = document.getElementById("modal");
+  const modalBody = document.getElementById("modalBody");
+
+  // 郵便番号のハイフン自動処理
+  const postalInput = document.getElementById("postal");
+  postalInput.addEventListener("input", () => {
+    let v = postalInput.value.replace(/[^0-9]/g, "");
+    if (v.length > 3 && v.length <= 7) {
+      v = v.slice(0, 3) + "-" + v.slice(3);
+    } else if (v.length > 7) {
+      v = v.slice(0, 3) + "-" + v.slice(3, 7);
+    }
+    postalInput.value = v;
+  });
+
+  // 電話番号のハイフン自動処理
+  const telInput = document.getElementById("tel");
+  telInput.addEventListener("input", () => {
+    let v = telInput.value.replace(/[^0-9]/g, "");
+    if (v.length > 4 && v.length <= 7) {
+      v = v.slice(0, v.length - 3) + "-" + v.slice(v.length - 3);
+    } else if (v.length > 7) {
+      v = v.slice(0, v.length - 4) + "-" + v.slice(v.length - 4, v.length - 1) + "-" + v.slice(v.length - 1);
+    }
+    telInput.value = v;
+  });
+
+  // 住所検索ボタン（デモ）
+  document.getElementById("searchBtn").addEventListener("click", () => {
+    alert("実際の運用時は郵便番号APIと連携して住所を自動入力してください。");
+  });
+
+  // バリデーション
+  function validate() {
+    let valid = true;
+    const required = form.querySelectorAll("[required]");
+    required.forEach(f => {
+      const field = f.closest(".field");
+      if (!f.value.trim()) {
+        field.classList.add("has-error");
+        valid = false;
+      } else {
+        field.classList.remove("has-error");
+      }
+    });
+
+    // メール形式チェック
+    const emailField = form.querySelector("#email");
+    const emailWrapper = emailField.closest(".field");
+    if (emailField.value.trim()) {
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRe.test(emailField.value.trim())) {
+        emailWrapper.classList.add("has-error");
+        valid = false;
+      } else {
+        emailWrapper.classList.remove("has-error");
+      }
+    } else {
+      emailWrapper.classList.remove("has-error");
+    }
+
+    return valid;
+  }
+
+  // フォーカス時にエラーを消す
+  form.querySelectorAll("input, select, textarea").forEach(el => {
+    el.addEventListener("focus", () => {
+      el.closest(".field").classList.remove("has-error");
+    });
+  });
+
+  // 送信
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const data = new FormData(form);
+    const obj = {};
+    data.forEach((v, k) => { obj[k] = v; });
+
+    // 住所を結合
+    const prefs = document.getElementById("prefecture");
+    obj["住所"] = prefs.options[prefs.selectedIndex].text + obj["address1"] + obj["address2"] + (obj["building"] ? " " + obj["building"] : "");
+
+    const summary = Object.entries(obj)
+      .filter(([k]) => k !== "building" && k !== "address1" && k !== "address2")
+      .map(([k, v]) => "  " + k + ": " + v)
+      .join("\n");
+
+    modalBody.textContent = summary;
+    modal.classList.add("active");
+  });
+
+  // モーダル閉じる
+  document.getElementById("closeModal").addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+
+  // クリア
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    form.reset();
+    form.querySelectorAll(".field").forEach(f => f.classList.remove("has-error"));
+  });
+
+  // モーダル外クリックで閉じる
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.remove("active");
+  });
+</script>
+
+</body>
+</html>

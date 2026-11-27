@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Address</title>
+<style>
+  :root {
+    --fg: #1f2430;
+    --muted: #5d6475;
+    --border: #c5cad6;
+    --accent: #2457d6;
+    --error: #b3261e;
+    --bg: #f4f6fa;
+    --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e8eaf0;
+      --muted: #a0a7b8;
+      --border: #475066;
+      --accent: #7fa2ff;
+      --error: #ff8a80;
+      --bg: #14171f;
+      --card: #1e222d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem;
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  p.lead { margin: 0 0 1.5rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .field { grid-column: span 6; display: flex; flex-direction: column; }
+  .half { grid-column: span 3; }
+  .third { grid-column: span 2; }
+  @media (max-width: 480px) { .half, .third { grid-column: span 6; } }
+  label { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+  label .opt { font-weight: 400; color: var(--muted); }
+  input, select {
+    font: inherit;
+    padding: .6rem .7rem;
+    color: var(--fg);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  input:focus, select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .field.invalid input, .field.invalid select { border-color: var(--error); }
+  .error { color: var(--error); font-size: .8rem; min-height: 1.1em; margin-top: .25rem; }
+  .check { flex-direction: row; align-items: center; gap: .5rem; }
+  .check label { margin: 0; font-weight: 400; }
+  button {
+    font: inherit; font-weight: 600;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: .8rem;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { button { color: #0b1020; } }
+  button:hover { filter: brightness(1.1); }
+  #result { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); white-space: pre-line; }
+  #result[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shipping address</h1>
+  <p class="lead">Where should we send your order?</p>
+
+  <form id="form" novalidate>
+    <div class="grid">
+      <div class="field half">
+        <label for="first">First name</label>
+        <input id="first" name="first" autocomplete="given-name" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+      <div class="field half">
+        <label for="last">Last name</label>
+        <input id="last" name="last" autocomplete="family-name" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country" name="country" autocomplete="country" required>
+          <option value="US" selected>United States</option>
+          <option value="CA">Canada</option>
+          <option value="GB">United Kingdom</option>
+          <option value="AU">Australia</option>
+          <option value="DE">Germany</option>
+          <option value="FR">France</option>
+          <option value="JP">Japan</option>
+          <option value="OTHER">Other</option>
+        </select>
+        <div class="error" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="addr1">Address</label>
+        <input id="addr1" name="addr1" autocomplete="address-line1" placeholder="Street address" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+      <div class="field">
+        <label for="addr2">Apartment, suite, etc. <span class="opt">(optional)</span></label>
+        <input id="addr2" name="addr2" autocomplete="address-line2">
+        <div class="error" aria-live="polite"></div>
+      </div>
+
+      <div class="field third">
+        <label for="city">City</label>
+        <input id="city" name="city" autocomplete="address-level2" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+      <div class="field third">
+        <label for="state" id="stateLabel">State</label>
+        <input id="state" name="state" autocomplete="address-level1" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+      <div class="field third">
+        <label for="zip" id="zipLabel">ZIP code</label>
+        <input id="zip" name="zip" autocomplete="postal-code" required>
+        <div class="error" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone <span class="opt">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        <div class="error" aria-live="polite"></div>
+      </div>
+
+      <div class="field check">
+        <input id="default" name="default" type="checkbox">
+        <label for="default">Save as my default shipping address</label>
+      </div>
+    </div>
+    <button type="submit">Ship to this address</button>
+  </form>
+
+  <div id="result" role="status" hidden></div>
+</main>
+
+<script>
+  const form = document.getElementById('form');
+  const country = document.getElementById('country');
+  const result = document.getElementById('result');
+
+  const postal = {
+    US: { label: 'ZIP code', state: 'State', re: /^\d{5}(-\d{4})?$/, hint: 'Enter a valid ZIP code (e.g. 94105)' },
+    CA: { label: 'Postal code', state: 'Province', re: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, hint: 'Enter a valid postal code (e.g. K1A 0B1)' },
+    GB: { label: 'Postcode', state: 'County', re: /^[A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}$/, hint: 'Enter a valid postcode (e.g. SW1A 1AA)', stateOptional: true },
+    AU: { label: 'Postcode', state: 'State', re: /^\d{4}$/, hint: 'Enter a 4-digit postcode' },
+    DE: { label: 'Postleitzahl', state: 'State', re: /^\d{5}$/, hint: 'Enter a 5-digit postal code', stateOptional: true },
+    FR: { label: 'Code postal', state: 'Region', re: /^\d{5}$/, hint: 'Enter a 5-digit postal code', stateOptional: true },
+    JP: { label: 'Postal code', state: 'Prefecture', re: /^\d{3}-?\d{4}$/, hint: 'Enter a valid postal code (e.g. 100-0001)' },
+    OTHER: { label: 'Postal code', state: 'State / region', re: /^[\w\s-]{3,10}$/, hint: 'Enter a valid postal code', stateOptional: true }
+  };
+
+  function applyCountry() {
+    const c = postal[country.value];
+    document.getElementById('zipLabel').textContent = c.label;
+    const sl = document.getElementById('stateLabel');
+    sl.innerHTML = c.state + (c.stateOptional ? ' <span class="opt">(optional)</span>' : '');
+    document.getElementById('state').required = !c.stateOptional;
+  }
+
+  function setError(input, msg) {
+    const field = input.closest('.field');
+    field.classList.toggle('invalid', !!msg);
+    field.querySelector('.error').textContent = msg || '';
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  function validate(input) {
+    const v = input.value.trim();
+    let msg = '';
+    if (input.required && !v) {
+      msg = 'This field is required.';
+    } else if (input.id === 'zip' && v && !postal[country.value].re.test(v)) {
+      msg = postal[country.value].hint;
+    } else if (input.id === 'phone' && v && !/^[+\d][\d\s().-]{6,}$/.test(v)) {
+      msg = 'Enter a valid phone number.';
+    }
+    setError(input, msg);
+    return !msg;
+  }
+
+  const inputs = [...form.querySelectorAll('input:not([type=checkbox]), select')];
+
+  inputs.forEach(i => {
+    i.addEventListener('blur', () => validate(i));
+    i.addEventListener('input', () => {
+      if (i.closest('.field').classList.contains('invalid')) validate(i);
+    });
+  });
+
+  country.addEventListener('change', () => {
+    applyCountry();
+    const zip = document.getElementById('zip');
+    if (zip.value) validate(zip);
+    validate(document.getElementById('state'));
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const results = inputs.map(validate);
+    const firstBad = inputs[results.indexOf(false)];
+    if (firstBad) { firstBad.focus(); result.hidden = true; return; }
+
+    const d = Object.fromEntries(new FormData(form));
+    const countryName = country.options[country.selectedIndex].text;
+    result.textContent =
+      'Address saved:\n' +
+      `${d.first.trim()} ${d.last.trim()}\n` +
+      `${d.addr1.trim()}${d.addr2.trim() ? ', ' + d.addr2.trim() : ''}\n` +
+      `${d.city.trim()}${d.state.trim() ? ', ' + d.state.trim() : ''} ${d.zip.trim()}\n` +
+      countryName;
+    result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  applyCountry();
+</script>
+</body>
+</html>
